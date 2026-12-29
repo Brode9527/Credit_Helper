@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="雙卡回饋快查">
+<title>台新 Richart × 國泰 CUBE｜雙卡回饋查詢器</title>
+<style>
+  :root {
+    --font-scale: 1;
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --accent: #e60012;
+    --accent-soft: rgba(230, 0, 18, 0.1);
+    --taishin: #d91c24;
+    --cathay: #009944;
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.07);
+    --radius: 14px;
+    --highlight-bg: #fffbeb;
+    --highlight-border: #f59e0b;
+    --badge-text: #ffffff;
+  }
+
+  /* Theme 2: Dark */
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-2: #273449;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: #334155;
+    --accent: #38bdf8;
+    --accent-soft: rgba(56, 189, 248, 0.15);
+    --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    --highlight-bg: #2e2614;
+    --highlight-border: #f59e0b;
+  }
+
+  /* Theme 3: Morandi */
+  [data-theme="morandi"] {
+    --bg: #efeae4;
+    --surface: #faf7f2;
+    --surface-2: #f2ece4;
+    --text: #3d352e;
+    --text-muted: #7a6f66;
+    --border: #dcd3c8;
+    --accent: #8c6d62;
+    --accent-soft: rgba(140, 109, 98, 0.14);
+    --shadow: 0 4px 14px rgba(61, 53, 46, 0.08);
+    --highlight-bg: #f6eedc;
+    --highlight-border: #c29b61;
+  }
+
+  /* Theme 4: High Contrast (Accessibility) */
+  [data-theme="high-contrast"] {
+    --bg: #000000;
+    --surface: #111111;
+    --surface-2: #1c1c1c;
+    --text: #ffffff;
+    --text-muted: #ffeb3b;
+    --border: #ffffff;
+    --accent: #ffeb3b;
+    --accent-soft: rgba(255, 235, 59, 0.2);
+    --shadow: none;
+    --highlight-bg: #1f1a00;
+    --highlight-border: #ffeb3b;
+  }
+
+  /* Theme 5: Cyber Neon */
+  [data-theme="neon"] {
+    --bg: #090a1a;
+    --surface: #13152d;
+    --surface-2: #1b1e3d;
+    --text: #e2e8ff;
+    --text-muted: #93a3d8;
+    --border: #2e336b;
+    --accent: #ec4899;
+    --accent-soft: rgba(236, 72, 153, 0.18);
+    --shadow: 0 0 20px rgba(236, 72, 153, 0.18);
+    --highlight-bg: #261433;
+    --highlight-border: #f472b6;
+  }
+
+  /* Theme 6: Warm Latte */
+  [data-theme="latte"] {
+    --bg: #fdf8f0;
+    --surface: #ffffff;
+    --surface-2: #fbf3e6;
+    --text: #422c1d;
+    --text-muted: #846249;
+    --border: #ecd9c2;
+    --accent: #c96a2b;
+    --accent-soft: rgba(201, 106, 43, 0.13);
+    --shadow: 0 4px 16px rgba(132, 98, 73, 0.1);
+    --highlight-bg: #fff5e1;
+    --highlight-border: #e08e36;
+  }
+
+  html {
+    font-size: calc(16px * var(--font-scale));
+    scroll-behavior: smooth;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    transition: background 0.25s, color 0.25s;
+  }
+
+  .app-shell {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1rem 1rem 4rem;
+  }
+
+  /* Top Accessibility & Theme Bar */
+  .top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.65rem 0.9rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow);
+  }
+
+  .control-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .control-label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-right: 0.2rem;
+  }
+
+  .btn, select, input[type="color"] {
+    font-family: inherit;
+    font-size: 0.85rem;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    padding: 0.35rem 0.65rem;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .btn:hover, select:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+    font-weight: 700;
+  }
+  [data-theme="high-contrast"] .btn-primary {
+    color: #000;
+  }
+
+  .btn-active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+    font-weight: 700;
+  }
+  [data-theme="high-contrast"] .btn-active {
+    color: #000;
+  }
+
+  input[type="color"] {
+    padding: 0.1rem;
+    width: 2.2rem;
+    height: 2rem;
+    vertical-align: middle;
+  }
+
+  /* Header */
+  .hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.35rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow);
+    border-top: 5px solid var(--accent);
+  }
+
+  .hero-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .hero h1 {
+    margin: 0;
+    font-size: 1.45rem;
+    line-height: 1.3;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .hero-sub {
+    margin: 0.25rem 0 0;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+
+  /* Search Box */
+  .search-row {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .search-input-wrap {
+    position: relative;
+    flex: 1;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 0.75rem 2.4rem 0.75rem 1rem;
+    font-size: 1.05rem;
+    font-family: inherit;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface-2);
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .search-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+
+  .clear-btn {
+    position: absolute;
+    right: 0.55rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    display: none;
+    padding: 0.2rem 0.4rem;
+  }
+
+  .hot-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    align-items: center;
+  }
+
+  .hot-tag {
+    font-size: 0.8rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .hot-tag:hover {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  [data-theme="high-contrast"] .hot-tag:hover { color: #000; }
+
+  /* Filters Bar */
+  .filters-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.9rem 1.1rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow);
+  }
+
+  .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    margin-bottom: 0.65rem;
+  }
+
+  .filter-row:last-child { margin-bottom: 0; }
+
+  .card-pill {
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    border: 2px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  .card-pill.active-all { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .card-pill.active-taishin { background: var(--taishin); color: #fff; border-color: var(--taishin); }
+  .card-pill.active-cathay { background: var(--cathay); color: #fff; border-color: var(--cathay); }
+  [data-theme="high-contrast"] .card-pill.active-all { color: #000; }
+
+  .scheme-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .scheme-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.28rem 0.68rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    border: 1.5px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .scheme-chip .dot {
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .scheme-chip.selected {
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  }
+
+  /* Best Recommendation Banner */
+  .best-banner {
+    display: none;
+    background: var(--highlight-bg);
+    border: 2px solid var(--highlight-border);
+    border-radius: var(--radius);
+    padding: 0.95rem 1.15rem;
+    margin-bottom: 1rem;
+    animation: fadeIn 0.25s ease;
+  }
+
+  .best-banner-title {
+    font-weight: 800;
+    font-size: 1.05rem;
+    margin-bottom: 0.35rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .best-banner-desc {
+    font-size: 0.9rem;
+    color: var(--text);
+  }
+
+  /* Results Header */
+  .results-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .result-count {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  /* Card Grid View */
+  .results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 0.8rem;
+  }
+
+  .item-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.95rem 1.05rem;
+    box-shadow: var(--shadow);
+    border-left: 6px solid var(--accent);
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    transition: transform 0.15s, box-shadow 0.15s;
+    position: relative;
+  }
+
+  .item-card:hover {
+    transform: translateY(-2px);
+  }
+
+  .item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .merchant-name {
+    font-size: 1.08rem;
+    font-weight: 800;
+    word-break: break-word;
+  }
+
+  .rate-badge {
+    font-size: 1rem;
+    font-weight: 900;
+    padding: 0.2rem 0.6rem;
+    border-radius: 8px;
+    color: #fff;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .item-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    align-items: center;
+    font-size: 0.82rem;
+  }
+
+  .tag-card {
+    padding: 0.15rem 0.5rem;
+    border-radius: 6px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .tag-scheme {
+    padding: 0.15rem 0.55rem;
+    border-radius: 6px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .tag-cat {
+    padding: 0.15rem 0.5rem;
+    border-radius: 6px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .item-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0.25rem;
+    padding-top: 0.45rem;
+    border-top: 1px dashed var(--border);
+    gap: 0.4rem;
+  }
+
+  .guide-toggle {
+    font-size: 0.82rem;
+    color: var(--accent);
+    background: transparent;
+    border: none;
+    padding: 0;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+
+  .edit-actions {
+    display: none;
+    gap: 0.35rem;
+  }
+  body.edit-mode .edit-actions {
+    display: flex;
+  }
+
+  /* Table View */
+  .table-wrap {
+    overflow-x: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+
+  th, td {
+    padding: 0.65rem 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  th {
+    background: var(--surface-2);
+    font-weight: 800;
+    position: sticky;
+    top: 0;
+  }
+
+  tr:hover td {
+    background: var(--accent-soft);
+  }
+
+  /* Scheme Overview Drawer / Section */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+  }
+
+  .overview-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+    border-top: 4px solid var(--accent);
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 1rem;
+  }
+
+  .modal-backdrop.open { display: flex; }
+
+  .modal {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    max-width: 620px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 1.35rem;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    animation: fadeIn 0.2s ease;
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .modal-header h2 {
+    margin: 0;
+    font-size: 1.2rem;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  @media (max-width: 560px) {
+    .form-grid { grid-template-columns: 1fr; }
+  }
+
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .form-field.full { grid-column: 1 / -1; }
+
+  .form-field label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .form-field input, .form-field select, .form-field textarea {
+    padding: 0.55rem 0.7rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 0.92rem;
+    font-family: inherit;
+  }
+
+  .steps-box {
+    background: var(--surface-2);
+    border-left: 4px solid var(--accent);
+    padding: 0.85rem 1rem;
+    border-radius: 8px;
+    margin-top: 0.75rem;
+  }
+
+  .steps-box ol {
+    margin: 0.4rem 0 0;
+    padding-left: 1.25rem;
+  }
+
+  .steps-box li {
+    margin-bottom: 0.35rem;
+    font-size: 0.92rem;
+  }
+
+  .note-box {
+    background: var(--highlight-bg);
+    border: 1px solid var(--highlight-border);
+    padding: 0.65rem 0.85rem;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    margin-top: 0.6rem;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    color: var(--text-muted);
+  }
+
+  .mark {
+    background: #fde047;
+    color: #000;
+    padding: 0 2px;
+    border-radius: 3px;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 0.4rem;
+    margin-bottom: 0.9rem;
+    flex-wrap: wrap;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 1.25rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1e293b;
+    color: #fff;
+    padding: 0.65rem 1.2rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    display: none;
+    z-index: 2000;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- Top Accessibility & Theme Bar -->
+  <div class="top-bar" role="region" aria-label="外觀與字體設定">
+    <div class="control-group">
+      <span class="control-label">🔤 字體大小</span>
+      <button class="btn" onclick="adjustFont(-0.1)" title="縮小字體">A-</button>
+      <button class="btn" id="font-preset-0.9" onclick="setFontScale(0.9)">小</button>
+      <button class="btn" id="font-preset-1" onclick="setFontScale(1)">標準</button>
+      <button class="btn" id="font-preset-1.15" onclick="setFontScale(1.15)">大</button>
+      <button class="btn" id="font-preset-1.3" onclick="setFontScale(1.3)">特大</button>
+      <button class="btn" id="font-preset-1.5" onclick="setFontScale(1.5)">長輩超大</button>
+      <button class="btn" onclick="adjustFont(0.1)" title="放大字體">A+</button>
+      <span id="fontScaleLabel" style="font-size:0.8rem;color:var(--text-muted);min-width:3rem;">100%</span>
+    </div>
+
+    <div class="control-group">
+      <span class="control-label">🎨 主題</span>
+      <select id="themeSelect" onchange="setTheme(this.value)" aria-label="選擇色彩主題">
+        <option value="light">☀️ 清爽日光</option>
+        <option value="dark">🌙 夜間護眼</option>
+        <option value="morandi">🎨 莫蘭迪柔和</option>
+        <option value="latte">🧋 溫暖奶茶</option>
+        <option value="neon">⚡ 霓虹科技</option>
+        <option value="high-contrast">👁️ 高對比無障礙</option>
+      </select>
+      <label class="control-label" for="accentPicker" style="margin-left:0.25rem;">主色</label>
+      <input type="color" id="accentPicker" value="#e60012" onchange="setCustomAccent(this.value)" title="自訂主色調">
+      <button class="btn" onclick="resetAccent()" title="恢復主題預設主色">↺</button>
+    </div>
+  </div>
+
+  <!-- Hero & Search -->
+  <header class="hero">
+    <div class="hero-header">
+      <div>
+        <h1>💳 台新 Richart × 國泰 CUBE 回饋快查</h1>
+        <p class="hero-sub">輸入任一關鍵字（1 個字即可，空格可多詞比對），即時比較雙卡方案與最高回饋率</p>
+      </div>
+      <div class="control-group">
+        <button class="btn" id="toggleEditModeBtn" onclick="toggleEditMode()">✏️ 編輯模式：關</button>
+        <button class="btn btn-primary" onclick="openManageModal()">⚙️ 資料管理 / 新增</button>
+      </div>
+    </div>
+
+    <div class="search-row">
+      <div class="search-input-wrap">
+        <input type="text" id="searchInput" class="search-input" placeholder="輸入店家、平台或類別（如：全家、飯店、蝦皮、高鐵、油、AI）..." oninput="handleSearch()" autocomplete="off">
+        <button id="clearBtn" class="clear-btn" onclick="clearSearch()" title="清除搜尋">✕</button>
+      </div>
+    </div>
+
+    <div class="hot-tags">
+      <span class="control-label">🔥 常用：</span>
+      <button class="hot-tag" onclick="quickSearch('全家')">全家</button>
+      <button class="hot-tag" onclick="quickSearch('7-11')">7-11</button>
+      <button class="hot-tag" onclick="quickSearch('蝦皮')">蝦皮</button>
+      <button class="hot-tag" onclick="quickSearch('momo')">momo</button>
+      <button class="hot-tag" onclick="quickSearch('高鐵')">高鐵</button>
+      <button class="hot-tag" onclick="quickSearch('加油')">加油</button>
+      <button class="hot-tag" onclick="quickSearch('飯店')">飯店</button>
+      <button class="hot-tag" onclick="quickSearch('餐飲')">餐飲</button>
+      <button class="hot-tag" onclick="quickSearch('外送')">外送</button>
+      <button class="hot-tag" onclick="quickSearch('AI')">AI工具</button>
+      <button class="hot-tag" onclick="quickSearch('日本')">日本/海外</button>
+      <button class="hot-tag" onclick="quickSearch('LINE Pay')">LINE Pay</button>
+    </div>
+  </header>
+
+  <!-- Card & Scheme Filters -->
+  <section class="filters-section">
+    <div class="filter-row">
+      <span class="control-label">🗂️ 卡片：</span>
+      <button class="card-pill active-all" id="cardBtn-ALL" onclick="selectCard('ALL')">全部卡片</button>
+      <button class="card-pill" id="cardBtn-台新Richart卡" onclick="selectCard('台新Richart卡')">🔴 台新 Richart 卡</button>
+      <button class="card-pill" id="cardBtn-國泰CUBE卡" onclick="selectCard('國泰CUBE卡')">🟢 國泰 CUBE 卡</button>
+      <div style="margin-left:auto; display:flex; gap:0.4rem; align-items:center;">
+        <button class="btn" id="viewTab-search" onclick="switchMainTab('search')">🔍 查詢明細</button>
+        <button class="btn" id="viewTab-overview" onclick="switchMainTab('overview')">📋 14大方案總覽</button>
+      </div>
+    </div>
+
+    <div class="filter-row" id="schemeFilterRow">
+      <span class="control-label">🏷️ 方案：</span>
+      <div class="scheme-chips" id="schemeChips"></div>
+    </div>
+  </section>
+
+  <!-- Main Search View -->
+  <main id="mainSearchView">
+    <!-- Best Recommendation Banner -->
+    <div id="bestBanner" class="best-banner">
+      <div class="best-banner-title" id="bestBannerTitle"></div>
+      <div class="best-banner-desc" id="bestBannerDesc"></div>
+    </div>
+
+    <!-- Results Toolbar -->
+    <div class="results-toolbar">
+      <div class="result-count" id="resultCount">載入中...</div>
+      <div class="control-group">
+        <select id="sortSelect" onchange="renderResults()" aria-label="排序方式">
+          <option value="rate-desc">排序：回饋率 高 → 低</option>
+          <option value="rate-asc">排序：回饋率 低 → 高</option>
+          <option value="card">排序：依卡片分類</option>
+          <option value="merchant">排序：依商家名稱</option>
+        </select>
+        <button class="btn btn-active" id="layoutCardBtn" onclick="setLayout('card')">🃏 卡片</button>
+        <button class="btn" id="layoutTableBtn" onclick="setLayout('table')">📊 表格</button>
+      </div>
+    </div>
+
+    <!-- Results Container -->
+    <div id="resultsContainer"></div>
+  </main>
+
+  <!-- Scheme Overview View -->
+  <section id="mainOverviewView" style="display:none;">
+    <div class="results-toolbar">
+      <div class="result-count">📋 所有方案活動期間、回饋率與通路筆數總覽（點擊任一方案可直接篩選通路）</div>
+    </div>
+    <div class="overview-grid" id="overviewGrid"></div>
+  </section>
+
+  <footer style="text-align:right; margin-top:2rem; padding-top:0.75rem; border-top:1px solid var(--border); font-size:0.82rem; color:var(--text-muted);">
+    📌 資料整理：Zero|更新：2026/12/29
+  </footer>
+</div>
+
+<!-- Guide Modal (APP Switching Steps) -->
+<div class="modal-backdrop" id="guideModal" onclick="closeModalOnBackdrop(event, 'guideModal')">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="guideModalTitle">📱 切換權益步驟引導</h2>
+      <button class="btn" onclick="closeModal('guideModal')">✕ 關閉</button>
+    </div>
+    <div id="guideModalBody"></div>
+  </div>
+</div>
+
+<!-- Data Management / Add / Edit Modal -->
+<div class="modal-backdrop" id="manageModal" onclick="closeModalOnBackdrop(event, 'manageModal')">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="manageModalTitle">⚙️ 資料管理與增修</h2>
+      <button class="btn" onclick="closeModal('manageModal')">✕ 關閉</button>
+    </div>
+
+    <div class="tabs">
+      <button class="btn btn-active" id="mTab-add" onclick="switchManageTab('add')">➕ 新增 / 編輯通路</button>
+      <button class="btn" id="mTab-scheme" onclick="switchManageTab('scheme')">🎨 方案與色票管理</button>
+      <button class="btn" id="mTab-io" onclick="switchManageTab('io')">💾 匯入 / 匯出 / 還原</button>
+    </div>
+
+    <!-- Tab 1: Add/Edit Record -->
+    <div id="manageTab-add">
+      <form id="recordForm" onsubmit="saveRecord(event)">
+        <input type="hidden" id="editRecordId">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="fCard">卡片名稱</label>
+            <input type="text" id="fCard" list="cardList" required placeholder="例如：台新Richart卡">
+            <datalist id="cardList">
+              <option value="台新Richart卡">
+              <option value="國泰CUBE卡">
+            </datalist>
+          </div>
+          <div class="form-field">
+            <label for="fScheme">方案名稱</label>
+            <input type="text" id="fScheme" list="schemeList" required placeholder="例如：天天刷、玩數位">
+            <datalist id="schemeList"></datalist>
+          </div>
+          <div class="form-field">
+            <label for="fCategory">類別</label>
+            <input type="text" id="fCategory" required placeholder="例如：超商、網購平台、全臺餐飲">
+          </div>
+          <div class="form-field">
+            <label for="fRate">回饋 %</label>
+            <input type="text" id="fRate" required placeholder="例如：3.3% 或 3.5%~10%">
+          </div>
+          <div class="form-field full">
+            <label for="fMerchant">商家 / 通路名稱</label>
+            <input type="text" id="fMerchant" required placeholder="例如：7-ELEVEN、momo購物網">
+          </div>
+        </div>
+        <div style="display:flex; gap:0.5rem; justify-content:flex-end; margin-top:1rem;">
+          <button type="button" class="btn" onclick="resetRecordForm()">清空表單</button>
+          <button type="submit" class="btn btn-primary" id="saveRecordBtn">💾 儲存此筆資料</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Tab 2: Manage Scheme Colors & Notes -->
+    <div id="manageTab-scheme" style="display:none;">
+      <p style="font-size:0.86rem;color:var(--text-muted);margin-top:0;">可新增方案或修改既有方案的代表色與活動期間備註：</p>
+      <form id="schemeForm" onsubmit="saveSchemeMeta(event)" style="margin-bottom:1rem; padding-bottom:1rem; border-bottom:1px solid var(--border);">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="sCard">卡片名稱</label>
+            <input type="text" id="sCard" list="cardList" required placeholder="台新Richart卡">
+          </div>
+          <div class="form-field">
+            <label for="sName">方案名稱</label>
+            <input type="text" id="sName" required placeholder="例如：天天刷">
+          </div>
+          <div class="form-field">
+            <label for="sRateDesc">回饋率說明</label>
+            <input type="text" id="sRateDesc" placeholder="例如：3.3%">
+          </div>
+          <div class="form-field">
+            <label for="sColor">方案代表色</label>
+            <input type="color" id="sColor" value="#5A8FB8" style="width:100%;height:2.4rem;">
+          </div>
+          <div class="form-field full">
+            <label for="sNote">活動期間 / 備註</label>
+            <textarea id="sNote" rows="2" placeholder="例如：2026/7/1–2027/12/31；適用通路說明..."></textarea>
+          </div>
+        </div>
+        <div style="display:flex; justify-content:flex-end; margin-top:0.75rem;">
+          <button type="submit" class="btn btn-primary">🎨 新增 / 更新方案設定</button>
+        </div>
+      </form>
+      <div id="schemeMetaList" style="display:flex;flex-direction:column;gap:0.45rem;max-height:220px;overflow-y:auto;"></div>
+    </div>
+
+    <!-- Tab 3: Import / Export / Reset -->
+    <div id="manageTab-io" style="display:none;">
+      <div style="display:flex;flex-direction:column;gap:0.85rem;">
+        <div class="note-box" style="margin-top:0;">
+          <strong>💡 未來增修超方便：</strong>您在此網頁新增/修改的所有資料都會自動儲存在本機瀏覽器。若想換設備或在 Excel 批次修改，可使用下方匯出與匯入功能！
+        </div>
+
+        <div class="control-group">
+          <button class="btn btn-primary" onclick="exportJSON()">⬇️ 匯出完整備份 (.json)</button>
+          <button class="btn" onclick="exportCSV()">⬇️ 匯出 Excel 相容表 (.csv)</button>
+        </div>
+
+        <div class="form-field">
+          <label>⬆️ 匯入資料檔（支援本工具匯出的 .json，或 Excel 另存的 UTF-8 .csv，欄位順序：卡片,類別,商家,方案,回饋%）</label>
+          <input type="file" id="importFile" accept=".json,.csv" onchange="handleImportFile(event)">
+        </div>
+
+        <div style="border-top:1px solid var(--border); padding-top:0.85rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+          <span style="font-size:0.85rem;color:var(--text-muted);">目前共有 <strong id="totalCountBadge">0</strong> 筆通路資料</span>
+          <button class="btn" style="color:#dc2626;border-color:#dc2626;" onclick="resetToDefaultData()">🔄 還原為原始試算表 (462 筆)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================================================================
+// 內建原始試算表資料（來源：台新Richart卡_與_國泰CUBE卡_合併查詢表.xlsx）
+// 未來也可直接在此修改，或透過網頁內建「資料管理 / 匯入匯出」功能維護
+// ============================================================================
+const DEFAULT_SCHEMES = [{"card": "台新Richart卡", "scheme": "Chill刷", "rateDesc": "最高 10% / 5% / 3.3%", "color": "#C47284", "note": "2026/7/8–2026/12/31 開放切換；歡樂微醺、日常續命、約會犒賞、應援追星、熬夜追更等"}, {"card": "台新Richart卡", "scheme": "Pay著刷", "rateDesc": "3.8% / 2.3%", "color": "#5B9A73", "note": "2026/7/1–2027/12/31；台新Pay/台新Pay+ 3.8%、LINE Pay/全盈+Pay 2.3%"}, {"card": "台新Richart卡", "scheme": "天天刷", "rateDesc": "3.3%", "color": "#5A8FB8", "note": "2026/7/1–2027/12/31；超商(限台新Pay)、量販超市/生活、通勤交通、加油充電/停車、藥妝藥局"}, {"card": "台新Richart卡", "scheme": "大筆刷", "rateDesc": "3.3%", "color": "#C29B61", "note": "2026/7/1–2027/12/31；指定百貨、指定Outlet/商場、居家裝修、時尚品味"}, {"card": "台新Richart卡", "scheme": "好饗刷", "rateDesc": "3.3%", "color": "#C97E63", "note": "2026/7/1–2027/12/31；全臺餐飲、外送平台、展演購票、指定飯店、KTV/娛樂"}, {"card": "台新Richart卡", "scheme": "數趣刷", "rateDesc": "3.3%", "color": "#8471AD", "note": "2026/7/1–2027/12/31；網購平台、線上課程、遊戲娛樂、影音串流、AI工具/軟體"}, {"card": "台新Richart卡", "scheme": "玩旅刷", "rateDesc": "3.3%", "color": "#4E9A9A", "note": "2026/7/1–2027/12/31；海外消費、海外交通/網路、指定航空、訂房/旅遊平台、指定旅行社"}, {"card": "台新Richart卡", "scheme": "假日刷", "rateDesc": "2%", "color": "#78909C", "note": "2026/7/1–2027/12/31；假日不限通路、假日保費、假日行動支付（LINE Pay及全盈+Pay）"}, {"card": "國泰CUBE卡", "scheme": "玩數位", "rateDesc": "3% (Level 2)", "color": "#8471AD", "note": "2026/1/1–2026/12/31；AI工具、數位/串流平台、網購平台"}, {"card": "國泰CUBE卡", "scheme": "樂饗購", "rateDesc": "3% (Level 2)", "color": "#C97E63", "note": "2026/1/1–2026/12/31；國內百貨、外送平台、國內餐飲、國內藥妝"}, {"card": "國泰CUBE卡", "scheme": "趣旅行", "rateDesc": "3% (Level 2)", "color": "#4E9A9A", "note": "2026/1/1–2026/12/31；海外消費、日本遊樂園、國內外交通、20家航空、指定飯店住宿、訂房/旅遊平台、12家旅行社"}, {"card": "國泰CUBE卡", "scheme": "集精選", "rateDesc": "2% (Level 2)", "color": "#5A8FB8", "note": "2026/1/1–2026/12/31；充電站、停車費、量販超市、加油站、便利商店、居家生活"}, {"card": "國泰CUBE卡", "scheme": "台塑家", "rateDesc": "2% (不分等級)", "color": "#5B9A73", "note": "2026/6/1–2026/12/31；加油站、健康生活、便利商店"}, {"card": "國泰CUBE卡", "scheme": "慶生月", "rateDesc": "3.5% / 5% / 10%", "color": "#C47284", "note": "2026/10/1–2026/12/31 (Q4 壽星專屬)；口碑名店/餐飲、甜點/烘焙、旅遊/樂園、遊戲/影音、KTV/聚會、百貨/外送"}];
+const DEFAULT_RECORDS = [{"id": 1, "card": "台新Richart卡", "category": "歡樂微醺", "merchant": "詹記麻辣火鍋", "scheme": "Chill刷", "rate": "10%", "rateNum": 10.0}, {"id": 2, "card": "台新Richart卡", "category": "歡樂微醺", "merchant": "萬客什鍋", "scheme": "Chill刷", "rate": "10%", "rateNum": 10.0}, {"id": 3, "card": "台新Richart卡", "category": "歡樂微醺", "merchant": "海底撈", "scheme": "Chill刷", "rate": "10%", "rateNum": 10.0}, {"id": 4, "card": "台新Richart卡", "category": "歡樂微醺", "merchant": "屋馬燒肉", "scheme": "Chill刷", "rate": "10%", "rateNum": 10.0}, {"id": 5, "card": "台新Richart卡", "category": "歡樂微醺", "merchant": "茶六燒肉堂", "scheme": "Chill刷", "rate": "10%", "rateNum": 10.0}, {"id": 6, "card": "台新Richart卡", "category": "歡樂微醺", "merchant": "新村站著吃", "scheme": "Chill刷", "rate": "10%", "rateNum": 10.0}, {"id": 7, "card": "台新Richart卡", "category": "歡樂微醺", "merchant": "燒肉政宗", "scheme": "Chill刷", "rate": "10%", "rateNum": 10.0}, {"id": 8, "card": "台新Richart卡", "category": "歡樂微醺", "merchant": "碳佐麻里", "scheme": "Chill刷", "rate": "10%", "rateNum": 10.0}, {"id": 9, "card": "台新Richart卡", "category": "歡樂微醺", "merchant": "雞湯大叔", "scheme": "Chill刷", "rate": "10%", "rateNum": 10.0}, {"id": 10, "card": "台新Richart卡", "category": "歡樂微醺", "merchant": "gonna共樂遊", "scheme": "Chill刷", "rate": "10%", "rateNum": 10.0}, {"id": 11, "card": "台新Richart卡", "category": "歡樂微醺", "merchant": "BRUN 不然", "scheme": "Chill刷", "rate": "10%", "rateNum": 10.0}, {"id": 12, "card": "台新Richart卡", "category": "歡樂微醺", "merchant": "CAFE ACME", "scheme": "Chill刷", "rate": "10%", "rateNum": 10.0}, {"id": 13, "card": "台新Richart卡", "category": "歡樂微醺", "merchant": "The Antipodean", "scheme": "Chill刷", "rate": "10%", "rateNum": 10.0}, {"id": 14, "card": "台新Richart卡", "category": "歡樂微醺", "merchant": "貳樓", "scheme": "Chill刷", "rate": "10%", "rateNum": 10.0}, {"id": 15, "card": "台新Richart卡", "category": "歡樂微醺", "merchant": "樂子the Diner", "scheme": "Chill刷", "rate": "10%", "rateNum": 10.0}, {"id": 16, "card": "台新Richart卡", "category": "歡樂微醺", "merchant": "Fake Sober", "scheme": "Chill刷", "rate": "10%", "rateNum": 10.0}, {"id": 17, "card": "台新Richart卡", "category": "歡樂微醺", "merchant": "Draft Land", "scheme": "Chill刷", "rate": "10%", "rateNum": 10.0}, {"id": 18, "card": "台新Richart卡", "category": "歡樂微醺", "merchant": "臺虎精釀(含啜飲室)", "scheme": "Chill刷", "rate": "10%", "rateNum": 10.0}, {"id": 19, "card": "台新Richart卡", "category": "日常續命", "merchant": "50嵐", "scheme": "Chill刷", "rate": "10%", "rateNum": 10.0}, {"id": 20, "card": "台新Richart卡", "category": "日常續命", "merchant": "得正", "scheme": "Chill刷", "rate": "10%", "rateNum": 10.0}, {"id": 21, "card": "台新Richart卡", "category": "日常續命", "merchant": "五桐號", "scheme": "Chill刷", "rate": "10%", "rateNum": 10.0}, {"id": 22, "card": "台新Richart卡", "category": "日常續命", "merchant": "龜記", "scheme": "Chill刷", "rate": "10%", "rateNum": 10.0}, {"id": 23, "card": "台新Richart卡", "category": "日常續命", "merchant": "UG TEA", "scheme": "Chill刷", "rate": "10%", "rateNum": 10.0}, {"id": 24, "card": "台新Richart卡", "category": "日常續命", "merchant": "叮哥茶飲", "scheme": "Chill刷", "rate": "10%", "rateNum": 10.0}, {"id": 25, "card": "台新Richart卡", "category": "日常續命", "merchant": "CAFE! N", "scheme": "Chill刷", "rate": "10%", "rateNum": 10.0}, {"id": 26, "card": "台新Richart卡", "category": "日常續命", "merchant": "%Arabica", "scheme": "Chill刷", "rate": "10%", "rateNum": 10.0}, {"id": 27, "card": "台新Richart卡", "category": "日常續命", "merchant": "COMPOSE COFFEE", "scheme": "Chill刷", "rate": "10%", "rateNum": 10.0}, {"id": 28, "card": "台新Richart卡", "category": "約會犒賞", "merchant": "饗饗INPARADISE", "scheme": "Chill刷", "rate": "5%", "rateNum": 5.0}, {"id": 29, "card": "台新Richart卡", "category": "約會犒賞", "merchant": "NAGOMI", "scheme": "Chill刷", "rate": "5%", "rateNum": 5.0}, {"id": 30, "card": "台新Richart卡", "category": "應援追星", "merchant": "WEVERSE", "scheme": "Chill刷", "rate": "5%", "rateNum": 5.0}, {"id": 31, "card": "台新Richart卡", "category": "應援追星", "merchant": "K-MONSTAR", "scheme": "Chill刷", "rate": "5%", "rateNum": 5.0}, {"id": 32, "card": "台新Richart卡", "category": "應援追星", "merchant": "微樂客", "scheme": "Chill刷", "rate": "5%", "rateNum": 5.0}, {"id": 33, "card": "台新Richart卡", "category": "應援追星", "merchant": "五大唱片", "scheme": "Chill刷", "rate": "5%", "rateNum": 5.0}, {"id": 34, "card": "台新Richart卡", "category": "應援追星", "merchant": "仙女樹", "scheme": "Chill刷", "rate": "5%", "rateNum": 5.0}, {"id": 35, "card": "台新Richart卡", "category": "應援追星", "merchant": "FANME", "scheme": "Chill刷", "rate": "5%", "rateNum": 5.0}, {"id": 36, "card": "台新Richart卡", "category": "應援追星", "merchant": "NOL", "scheme": "Chill刷", "rate": "5%", "rateNum": 5.0}, {"id": 37, "card": "台新Richart卡", "category": "熬夜追更", "merchant": "巴哈姆特", "scheme": "Chill刷", "rate": "5%", "rateNum": 5.0}, {"id": 38, "card": "台新Richart卡", "category": "熬夜追更", "merchant": "BOOK WALKER", "scheme": "Chill刷", "rate": "5%", "rateNum": 5.0}, {"id": 39, "card": "台新Richart卡", "category": "熬夜追更", "merchant": "Animate", "scheme": "Chill刷", "rate": "5%", "rateNum": 5.0}, {"id": 40, "card": "台新Richart卡", "category": "熬夜追更", "merchant": "樂天KOBO", "scheme": "Chill刷", "rate": "5%", "rateNum": 5.0}, {"id": 41, "card": "台新Richart卡", "category": "熬夜追更", "merchant": "Readmoo讀墨", "scheme": "Chill刷", "rate": "5%", "rateNum": 5.0}, {"id": 42, "card": "台新Richart卡", "category": "熬夜追更", "merchant": "Netflix", "scheme": "Chill刷", "rate": "5%", "rateNum": 5.0}, {"id": 43, "card": "台新Richart卡", "category": "熬夜追更", "merchant": "Disney+", "scheme": "Chill刷", "rate": "5%", "rateNum": 5.0}, {"id": 44, "card": "台新Richart卡", "category": "熬夜追更", "merchant": "愛爾達", "scheme": "Chill刷", "rate": "5%", "rateNum": 5.0}, {"id": 45, "card": "台新Richart卡", "category": "數位外掛", "merchant": "Pinkoi (10/1起新增)", "scheme": "Chill刷", "rate": "5%", "rateNum": 5.0}, {"id": 46, "card": "台新Richart卡", "category": "數位外掛", "merchant": "Apple 直營(含官網)", "scheme": "Chill刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 47, "card": "台新Richart卡", "category": "數位外掛", "merchant": "Studio A(含Straight A)", "scheme": "Chill刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 48, "card": "台新Richart卡", "category": "數位外掛", "merchant": "DJI", "scheme": "Chill刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 49, "card": "台新Richart卡", "category": "數位外掛", "merchant": "Insta360", "scheme": "Chill刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 50, "card": "台新Richart卡", "category": "數位外掛", "merchant": "GoPro", "scheme": "Chill刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 51, "card": "台新Richart卡", "category": "數位外掛", "merchant": "蝦皮", "scheme": "Chill刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 52, "card": "台新Richart卡", "category": "數位外掛", "merchant": "淘寶", "scheme": "Chill刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 53, "card": "台新Richart卡", "category": "數位外掛", "merchant": "酷澎", "scheme": "Chill刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 54, "card": "台新Richart卡", "category": "數位外掛", "merchant": "Uber Eats", "scheme": "Chill刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 55, "card": "台新Richart卡", "category": "營養補給", "merchant": "好好生醫", "scheme": "Chill刷", "rate": "5%", "rateNum": 5.0}, {"id": 56, "card": "台新Richart卡", "category": "營養補給", "merchant": "POPCARE好在乎", "scheme": "Chill刷", "rate": "5%", "rateNum": 5.0}, {"id": 57, "card": "台新Richart卡", "category": "營養補給", "merchant": "營養師輕食", "scheme": "Chill刷", "rate": "5%", "rateNum": 5.0}, {"id": 58, "card": "台新Richart卡", "category": "營養補給", "merchant": "VITABOX", "scheme": "Chill刷", "rate": "5%", "rateNum": 5.0}, {"id": 59, "card": "台新Richart卡", "category": "營養補給", "merchant": "MYPROTEIN", "scheme": "Chill刷", "rate": "5%", "rateNum": 5.0}, {"id": 60, "card": "台新Richart卡", "category": "營養補給", "merchant": "UrMart優馬選品", "scheme": "Chill刷", "rate": "5%", "rateNum": 5.0}, {"id": 61, "card": "台新Richart卡", "category": "體態養成", "merchant": "Anytime Fitness", "scheme": "Chill刷", "rate": "5%", "rateNum": 5.0}, {"id": 62, "card": "台新Richart卡", "category": "體態養成", "merchant": "健身工廠", "scheme": "Chill刷", "rate": "5%", "rateNum": 5.0}, {"id": 63, "card": "台新Richart卡", "category": "體態養成", "merchant": "World Gym", "scheme": "Chill刷", "rate": "5%", "rateNum": 5.0}, {"id": 64, "card": "台新Richart卡", "category": "體態養成", "merchant": "超核心Hypercore", "scheme": "Chill刷", "rate": "5%", "rateNum": 5.0}, {"id": 65, "card": "台新Richart卡", "category": "體態養成", "merchant": "KX PILATES", "scheme": "Chill刷", "rate": "5%", "rateNum": 5.0}, {"id": 66, "card": "台新Richart卡", "category": "體態養成", "merchant": "虎鐵健身X 器械皮拉提斯", "scheme": "Chill刷", "rate": "5%", "rateNum": 5.0}, {"id": 67, "card": "台新Richart卡", "category": "體態養成", "merchant": "17FIT", "scheme": "Chill刷", "rate": "5%", "rateNum": 5.0}, {"id": 68, "card": "台新Richart卡", "category": "運動品牌", "merchant": "Adidas", "scheme": "Chill刷", "rate": "5%", "rateNum": 5.0}, {"id": 69, "card": "台新Richart卡", "category": "運動品牌", "merchant": "New Balance", "scheme": "Chill刷", "rate": "5%", "rateNum": 5.0}, {"id": 70, "card": "台新Richart卡", "category": "運動品牌", "merchant": "PUMA", "scheme": "Chill刷", "rate": "5%", "rateNum": 5.0}, {"id": 71, "card": "台新Richart卡", "category": "運動品牌", "merchant": "Onitsuka Tiger", "scheme": "Chill刷", "rate": "5%", "rateNum": 5.0}, {"id": 72, "card": "台新Richart卡", "category": "運動品牌", "merchant": "Nike", "scheme": "Chill刷", "rate": "5%", "rateNum": 5.0}, {"id": 73, "card": "台新Richart卡", "category": "運動品牌", "merchant": "HOKA", "scheme": "Chill刷", "rate": "5%", "rateNum": 5.0}, {"id": 74, "card": "台新Richart卡", "category": "運動品牌", "merchant": "Salomon", "scheme": "Chill刷", "rate": "5%", "rateNum": 5.0}, {"id": 75, "card": "台新Richart卡", "category": "運動品牌", "merchant": "lululemon", "scheme": "Chill刷", "rate": "5%", "rateNum": 5.0}, {"id": 76, "card": "台新Richart卡", "category": "台新Pay", "merchant": "全家 (台新Pay)", "scheme": "Pay著刷", "rate": "3.8%", "rateNum": 3.8}, {"id": 77, "card": "台新Richart卡", "category": "台新Pay", "merchant": "7-11 (台新Pay)", "scheme": "Pay著刷", "rate": "3.8%", "rateNum": 3.8}, {"id": 78, "card": "台新Richart卡", "category": "台新Pay", "merchant": "新光三越 (台新Pay)", "scheme": "Pay著刷", "rate": "3.8%", "rateNum": 3.8}, {"id": 79, "card": "台新Richart卡", "category": "台新Pay", "merchant": "Richart Mart (台新Pay)", "scheme": "Pay著刷", "rate": "3.8%", "rateNum": 3.8}, {"id": 80, "card": "台新Richart卡", "category": "台新Pay", "merchant": "康是美 (台新Pay)", "scheme": "Pay著刷", "rate": "3.8%", "rateNum": 3.8}, {"id": 81, "card": "台新Richart卡", "category": "台新Pay", "merchant": "IKEA (台新Pay)", "scheme": "Pay著刷", "rate": "3.8%", "rateNum": 3.8}, {"id": 82, "card": "台新Richart卡", "category": "台新Pay", "merchant": "NET (台新Pay)", "scheme": "Pay著刷", "rate": "3.8%", "rateNum": 3.8}, {"id": 83, "card": "台新Richart卡", "category": "台新Pay (TWQR/台灣Pay)", "merchant": "神腦 (台新Pay/TWQR/台灣Pay)", "scheme": "Pay著刷", "rate": "3.8%", "rateNum": 3.8}, {"id": 84, "card": "台新Richart卡", "category": "台新Pay (TWQR/台灣Pay)", "merchant": "燦坤 (台新Pay/TWQR/台灣Pay)", "scheme": "Pay著刷", "rate": "3.8%", "rateNum": 3.8}, {"id": 85, "card": "台新Richart卡", "category": "台新Pay (TWQR/台灣Pay)", "merchant": "全國電子 (台新Pay/TWQR/台灣Pay)", "scheme": "Pay著刷", "rate": "3.8%", "rateNum": 3.8}, {"id": 86, "card": "台新Richart卡", "category": "台新Pay (TWQR/台灣Pay)", "merchant": "麥當勞 (台新Pay/TWQR/台灣Pay)", "scheme": "Pay著刷", "rate": "3.8%", "rateNum": 3.8}, {"id": 87, "card": "台新Richart卡", "category": "台新Pay (TWQR/台灣Pay)", "merchant": "美廉社 (台新Pay/TWQR/台灣Pay)", "scheme": "Pay著刷", "rate": "3.8%", "rateNum": 3.8}, {"id": 88, "card": "台新Richart卡", "category": "台新Pay (TWQR/台灣Pay)", "merchant": "大樹藥局 (台新Pay/TWQR/台灣Pay)", "scheme": "Pay著刷", "rate": "3.8%", "rateNum": 3.8}, {"id": 89, "card": "台新Richart卡", "category": "台新Pay+ (海外)", "merchant": "日本LAWSON (台新Pay+)", "scheme": "Pay著刷", "rate": "3.8%", "rateNum": 3.8}, {"id": 90, "card": "台新Richart卡", "category": "台新Pay+ (海外)", "merchant": "BicCamera (台新Pay+)", "scheme": "Pay著刷", "rate": "3.8%", "rateNum": 3.8}, {"id": 91, "card": "台新Richart卡", "category": "台新Pay+ (海外)", "merchant": "韓國GS25 (台新Pay+)", "scheme": "Pay著刷", "rate": "3.8%", "rateNum": 3.8}, {"id": 92, "card": "台新Richart卡", "category": "台新Pay+ (海外)", "merchant": "DAISO (台新Pay+)", "scheme": "Pay著刷", "rate": "3.8%", "rateNum": 3.8}, {"id": 93, "card": "台新Richart卡", "category": "行動支付綁定", "merchant": "LINE Pay", "scheme": "Pay著刷", "rate": "2.3%", "rateNum": 2.3}, {"id": 94, "card": "台新Richart卡", "category": "行動支付綁定", "merchant": "全盈+Pay (7/8起新增)", "scheme": "Pay著刷", "rate": "2.3%", "rateNum": 2.3}, {"id": 95, "card": "台新Richart卡", "category": "超商", "merchant": "全家 (限台新Pay)", "scheme": "天天刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 96, "card": "台新Richart卡", "category": "超商", "merchant": "7-11 (限台新Pay)", "scheme": "天天刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 97, "card": "台新Richart卡", "category": "量販超市/生活", "merchant": "萬家福", "scheme": "天天刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 98, "card": "台新Richart卡", "category": "量販超市/生活", "merchant": "樂家康", "scheme": "天天刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 99, "card": "台新Richart卡", "category": "量販超市/生活", "merchant": "大買家", "scheme": "天天刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 100, "card": "台新Richart卡", "category": "量販超市/生活", "merchant": "唐吉訶德", "scheme": "天天刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 101, "card": "台新Richart卡", "category": "量販超市/生活", "merchant": "LOPIA", "scheme": "天天刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 102, "card": "台新Richart卡", "category": "量販超市/生活", "merchant": "智生活 (7/8起新增)", "scheme": "天天刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 103, "card": "台新Richart卡", "category": "通勤交通", "merchant": "臺鐵", "scheme": "天天刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 104, "card": "台新Richart卡", "category": "通勤交通", "merchant": "高鐵", "scheme": "天天刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 105, "card": "台新Richart卡", "category": "通勤交通", "merchant": "台灣大車隊", "scheme": "天天刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 106, "card": "台新Richart卡", "category": "通勤交通", "merchant": "LINEGO", "scheme": "天天刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 107, "card": "台新Richart卡", "category": "通勤交通", "merchant": "Yoxi", "scheme": "天天刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 108, "card": "台新Richart卡", "category": "通勤交通", "merchant": "Uber", "scheme": "天天刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 109, "card": "台新Richart卡", "category": "通勤交通", "merchant": "台灣Bolt", "scheme": "天天刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 110, "card": "台新Richart卡", "category": "加油充電/停車", "merchant": "中油直營", "scheme": "天天刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 111, "card": "台新Richart卡", "category": "加油充電/停車", "merchant": "全國加油", "scheme": "天天刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 112, "card": "台新Richart卡", "category": "加油充電/停車", "merchant": "全國特急電", "scheme": "天天刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 113, "card": "台新Richart卡", "category": "加油充電/停車", "merchant": "源點EVOASIS", "scheme": "天天刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 114, "card": "台新Richart卡", "category": "加油充電/停車", "merchant": "華城電能EVALUE", "scheme": "天天刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 115, "card": "台新Richart卡", "category": "加油充電/停車", "merchant": "USPACE", "scheme": "天天刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 116, "card": "台新Richart卡", "category": "加油充電/停車", "merchant": "Autopass (車麻吉)", "scheme": "天天刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 117, "card": "台新Richart卡", "category": "藥妝藥局", "merchant": "寶雅", "scheme": "天天刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 118, "card": "台新Richart卡", "category": "藥妝藥局", "merchant": "康是美", "scheme": "天天刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 119, "card": "台新Richart卡", "category": "藥妝藥局", "merchant": "屈臣氏", "scheme": "天天刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 120, "card": "台新Richart卡", "category": "藥妝藥局", "merchant": "杏一醫療", "scheme": "天天刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 121, "card": "台新Richart卡", "category": "藥妝藥局", "merchant": "大樹藥局", "scheme": "天天刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 122, "card": "台新Richart卡", "category": "藥妝藥局", "merchant": "丁丁藥局", "scheme": "天天刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 123, "card": "台新Richart卡", "category": "藥妝藥局", "merchant": "佑全保健藥妝", "scheme": "天天刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 124, "card": "台新Richart卡", "category": "藥妝藥局", "merchant": "健康人生藥局", "scheme": "天天刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 125, "card": "台新Richart卡", "category": "指定百貨", "merchant": "新光三越 (含skm pay)", "scheme": "大筆刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 126, "card": "台新Richart卡", "category": "指定百貨", "merchant": "遠東百貨", "scheme": "大筆刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 127, "card": "台新Richart卡", "category": "指定百貨", "merchant": "遠東SOGO", "scheme": "大筆刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 128, "card": "台新Richart卡", "category": "指定百貨", "merchant": "漢神巨蛋", "scheme": "大筆刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 129, "card": "台新Richart卡", "category": "指定百貨", "merchant": "漢神百貨", "scheme": "大筆刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 130, "card": "台新Richart卡", "category": "指定百貨", "merchant": "漢神洲際", "scheme": "大筆刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 131, "card": "台新Richart卡", "category": "指定百貨", "merchant": "微風", "scheme": "大筆刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 132, "card": "台新Richart卡", "category": "指定百貨", "merchant": "台北101", "scheme": "大筆刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 133, "card": "台新Richart卡", "category": "指定百貨", "merchant": "遠東巨城", "scheme": "大筆刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 134, "card": "台新Richart卡", "category": "指定百貨", "merchant": "廣三SOGO", "scheme": "大筆刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 135, "card": "台新Richart卡", "category": "指定百貨", "merchant": "南紡購物中心", "scheme": "大筆刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 136, "card": "台新Richart卡", "category": "指定百貨", "merchant": "誠品生活 (含誠品線上)", "scheme": "大筆刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 137, "card": "台新Richart卡", "category": "指定百貨", "merchant": "京站", "scheme": "大筆刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 138, "card": "台新Richart卡", "category": "指定百貨", "merchant": "三創生活", "scheme": "大筆刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 139, "card": "台新Richart卡", "category": "指定百貨", "merchant": "夢時代", "scheme": "大筆刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 140, "card": "台新Richart卡", "category": "指定百貨", "merchant": "統一時代 (含DREAM PLAZA)", "scheme": "大筆刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 141, "card": "台新Richart卡", "category": "指定百貨", "merchant": "中友百貨", "scheme": "大筆刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 142, "card": "台新Richart卡", "category": "指定Outlet/商場", "merchant": "Mitsui Shopping Park LaLaport (南港/台中)", "scheme": "大筆刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 143, "card": "台新Richart卡", "category": "指定Outlet/商場", "merchant": "MITSUI OUTLET PARK (林口/台中港/台南)", "scheme": "大筆刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 144, "card": "台新Richart卡", "category": "指定Outlet/商場", "merchant": "華泰名品城", "scheme": "大筆刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 145, "card": "台新Richart卡", "category": "指定Outlet/商場", "merchant": "SKM Park Outlets", "scheme": "大筆刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 146, "card": "台新Richart卡", "category": "居家裝修", "merchant": "IKEA", "scheme": "大筆刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 147, "card": "台新Richart卡", "category": "居家裝修", "merchant": "特力屋", "scheme": "大筆刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 148, "card": "台新Richart卡", "category": "居家裝修", "merchant": "HOLA", "scheme": "大筆刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 149, "card": "台新Richart卡", "category": "居家裝修", "merchant": "宜得利", "scheme": "大筆刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 150, "card": "台新Richart卡", "category": "居家裝修", "merchant": "瑪黑家居", "scheme": "大筆刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 151, "card": "台新Richart卡", "category": "時尚品味", "merchant": "UNIQLO", "scheme": "大筆刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 152, "card": "台新Richart卡", "category": "時尚品味", "merchant": "GU", "scheme": "大筆刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 153, "card": "台新Richart卡", "category": "時尚品味", "merchant": "ZARA", "scheme": "大筆刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 154, "card": "台新Richart卡", "category": "時尚品味", "merchant": "NET", "scheme": "大筆刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 155, "card": "台新Richart卡", "category": "時尚品味", "merchant": "lululemon", "scheme": "大筆刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 156, "card": "台新Richart卡", "category": "全臺餐飲", "merchant": "全臺餐飲 (不含餐券)", "scheme": "好饗刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 157, "card": "台新Richart卡", "category": "全臺餐飲", "merchant": "王品瘋Pay", "scheme": "好饗刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 158, "card": "台新Richart卡", "category": "外送平台", "merchant": "Uber Eats", "scheme": "好饗刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 159, "card": "台新Richart卡", "category": "外送平台", "merchant": "Foodpanda", "scheme": "好饗刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 160, "card": "台新Richart卡", "category": "展演購票", "merchant": "拓元售票", "scheme": "好饗刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 161, "card": "台新Richart卡", "category": "展演購票", "merchant": "KKTIX", "scheme": "好饗刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 162, "card": "台新Richart卡", "category": "展演購票", "merchant": "年代售票", "scheme": "好饗刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 163, "card": "台新Richart卡", "category": "展演購票", "merchant": "寬宏售票", "scheme": "好饗刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 164, "card": "台新Richart卡", "category": "展演購票", "merchant": "OPENTIX兩廳院文化生活", "scheme": "好饗刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 165, "card": "台新Richart卡", "category": "展演購票", "merchant": "FunNow", "scheme": "好饗刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 166, "card": "台新Richart卡", "category": "指定飯店", "merchant": "晶華國際酒店集團", "scheme": "好饗刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 167, "card": "台新Richart卡", "category": "指定飯店", "merchant": "雲朗觀光", "scheme": "好饗刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 168, "card": "台新Richart卡", "category": "指定飯店", "merchant": "台灣萬豪國際集團旗下飯店", "scheme": "好饗刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 169, "card": "台新Richart卡", "category": "指定飯店", "merchant": "煙波國際觀光集團", "scheme": "好饗刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 170, "card": "台新Richart卡", "category": "指定飯店", "merchant": "老爺酒店集團", "scheme": "好饗刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 171, "card": "台新Richart卡", "category": "指定飯店", "merchant": "福華集團", "scheme": "好饗刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 172, "card": "台新Richart卡", "category": "指定飯店", "merchant": "漢來飯店事業群", "scheme": "好饗刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 173, "card": "台新Richart卡", "category": "指定飯店", "merchant": "台北君悅酒店", "scheme": "好饗刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 174, "card": "台新Richart卡", "category": "指定飯店", "merchant": "高雄洲際酒店", "scheme": "好饗刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 175, "card": "台新Richart卡", "category": "指定飯店", "merchant": "臺中勤美洲際酒店", "scheme": "好饗刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 176, "card": "台新Richart卡", "category": "指定飯店", "merchant": "礁溪寒沐酒店", "scheme": "好饗刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 177, "card": "台新Richart卡", "category": "KTV/娛樂", "merchant": "錢櫃", "scheme": "好饗刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 178, "card": "台新Richart卡", "category": "KTV/娛樂", "merchant": "好樂迪", "scheme": "好饗刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 179, "card": "台新Richart卡", "category": "KTV/娛樂", "merchant": "ONCOR", "scheme": "好饗刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 180, "card": "台新Richart卡", "category": "KTV/娛樂", "merchant": "sing! go", "scheme": "好饗刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 181, "card": "台新Richart卡", "category": "KTV/娛樂", "merchant": "享溫馨", "scheme": "好饗刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 182, "card": "台新Richart卡", "category": "網購平台", "merchant": "蝦皮", "scheme": "數趣刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 183, "card": "台新Richart卡", "category": "網購平台", "merchant": "momo", "scheme": "數趣刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 184, "card": "台新Richart卡", "category": "網購平台", "merchant": "酷澎 (Coupang)", "scheme": "數趣刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 185, "card": "台新Richart卡", "category": "網購平台", "merchant": "PChome", "scheme": "數趣刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 186, "card": "台新Richart卡", "category": "網購平台", "merchant": "淘寶", "scheme": "數趣刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 187, "card": "台新Richart卡", "category": "網購平台", "merchant": "Amazon", "scheme": "數趣刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 188, "card": "台新Richart卡", "category": "網購平台", "merchant": "東森", "scheme": "數趣刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 189, "card": "台新Richart卡", "category": "網購平台", "merchant": "博客來", "scheme": "數趣刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 190, "card": "台新Richart卡", "category": "網購平台", "merchant": "Richart Mart", "scheme": "數趣刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 191, "card": "台新Richart卡", "category": "網購平台", "merchant": "PayEasy", "scheme": "數趣刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 192, "card": "台新Richart卡", "category": "網購平台", "merchant": "iHerb", "scheme": "數趣刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 193, "card": "台新Richart卡", "category": "網購平台", "merchant": "SHEIN", "scheme": "數趣刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 194, "card": "台新Richart卡", "category": "網購平台", "merchant": "Farfetch", "scheme": "數趣刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 195, "card": "台新Richart卡", "category": "網購平台", "merchant": "Olive Young", "scheme": "數趣刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 196, "card": "台新Richart卡", "category": "線上課程", "merchant": "知識衛星", "scheme": "數趣刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 197, "card": "台新Richart卡", "category": "線上課程", "merchant": "Amazing Talker", "scheme": "數趣刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 198, "card": "台新Richart卡", "category": "線上課程", "merchant": "Tutor ABC", "scheme": "數趣刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 199, "card": "台新Richart卡", "category": "線上課程", "merchant": "Hahow", "scheme": "數趣刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 200, "card": "台新Richart卡", "category": "線上課程", "merchant": "PressPlay", "scheme": "數趣刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 201, "card": "台新Richart卡", "category": "遊戲娛樂", "merchant": "MyCard", "scheme": "數趣刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 202, "card": "台新Richart卡", "category": "遊戲娛樂", "merchant": "遊戲橘子", "scheme": "數趣刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 203, "card": "台新Richart卡", "category": "遊戲娛樂", "merchant": "Steam", "scheme": "數趣刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 204, "card": "台新Richart卡", "category": "遊戲娛樂", "merchant": "PlayStation", "scheme": "數趣刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 205, "card": "台新Richart卡", "category": "遊戲娛樂", "merchant": "Nintendo", "scheme": "數趣刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 206, "card": "台新Richart卡", "category": "影音串流", "merchant": "Netflix", "scheme": "數趣刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 207, "card": "台新Richart卡", "category": "影音串流", "merchant": "Disney+", "scheme": "數趣刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 208, "card": "台新Richart卡", "category": "AI工具/軟體", "merchant": "ChatGPT", "scheme": "數趣刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 209, "card": "台新Richart卡", "category": "AI工具/軟體", "merchant": "Notion", "scheme": "數趣刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 210, "card": "台新Richart卡", "category": "AI工具/軟體", "merchant": "Canva", "scheme": "數趣刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 211, "card": "台新Richart卡", "category": "AI工具/軟體", "merchant": "Perplexity", "scheme": "數趣刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 212, "card": "台新Richart卡", "category": "AI工具/軟體", "merchant": "Claude", "scheme": "數趣刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 213, "card": "台新Richart卡", "category": "海外消費", "merchant": "海外消費 (含實體及線上、歐洲國家交易)", "scheme": "玩旅刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 214, "card": "台新Richart卡", "category": "海外交通/網路", "merchant": "Uber (海外)", "scheme": "玩旅刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 215, "card": "台新Richart卡", "category": "海外交通/網路", "merchant": "Grab", "scheme": "玩旅刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 216, "card": "台新Richart卡", "category": "海外交通/網路", "merchant": "SUICA", "scheme": "玩旅刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 217, "card": "台新Richart卡", "category": "海外交通/網路", "merchant": "ICOCA", "scheme": "玩旅刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 218, "card": "台新Richart卡", "category": "海外交通/網路", "merchant": "PASMO", "scheme": "玩旅刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 219, "card": "台新Richart卡", "category": "海外交通/網路", "merchant": "WOWPASS", "scheme": "玩旅刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 220, "card": "台新Richart卡", "category": "海外交通/網路", "merchant": "AIRSIM", "scheme": "玩旅刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 221, "card": "台新Richart卡", "category": "指定航空", "merchant": "中華航空", "scheme": "玩旅刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 222, "card": "台新Richart卡", "category": "指定航空", "merchant": "長榮航空", "scheme": "玩旅刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 223, "card": "台新Richart卡", "category": "指定航空", "merchant": "星宇航空", "scheme": "玩旅刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 224, "card": "台新Richart卡", "category": "指定旅行社", "merchant": "台灣虎航", "scheme": "玩旅刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 225, "card": "台新Richart卡", "category": "指定航空", "merchant": "國泰航空", "scheme": "玩旅刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 226, "card": "台新Richart卡", "category": "指定航空", "merchant": "華信航空", "scheme": "玩旅刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 227, "card": "台新Richart卡", "category": "指定航空", "merchant": "立榮航空", "scheme": "玩旅刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 228, "card": "台新Richart卡", "category": "指定航空", "merchant": "樂桃航空", "scheme": "玩旅刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 229, "card": "台新Richart卡", "category": "指定航空", "merchant": "阿聯酋航空", "scheme": "玩旅刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 230, "card": "台新Richart卡", "category": "指定航空", "merchant": "亞洲航空", "scheme": "玩旅刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 231, "card": "台新Richart卡", "category": "指定航空", "merchant": "酷航", "scheme": "玩旅刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 232, "card": "台新Richart卡", "category": "指定航空", "merchant": "捷星航空", "scheme": "玩旅刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 233, "card": "台新Richart卡", "category": "指定航空", "merchant": "新加坡航空", "scheme": "玩旅刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 234, "card": "台新Richart卡", "category": "指定航空", "merchant": "日本航空", "scheme": "玩旅刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 235, "card": "台新Richart卡", "category": "指定航空", "merchant": "越捷航空", "scheme": "玩旅刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 236, "card": "台新Richart卡", "category": "訂房/旅遊平台", "merchant": "Klook", "scheme": "玩旅刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 237, "card": "台新Richart卡", "category": "訂房/旅遊平台", "merchant": "KKday", "scheme": "玩旅刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 238, "card": "台新Richart卡", "category": "訂房/旅遊平台", "merchant": "Agoda", "scheme": "玩旅刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 239, "card": "台新Richart卡", "category": "訂房/旅遊平台", "merchant": "Booking.com", "scheme": "玩旅刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 240, "card": "台新Richart卡", "category": "訂房/旅遊平台", "merchant": "Trip.com", "scheme": "玩旅刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 241, "card": "台新Richart卡", "category": "訂房/旅遊平台", "merchant": "Airbnb", "scheme": "玩旅刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 242, "card": "台新Richart卡", "category": "訂房/旅遊平台", "merchant": "Hotels.com", "scheme": "玩旅刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 243, "card": "台新Richart卡", "category": "訂房/旅遊平台", "merchant": "Expedia", "scheme": "玩旅刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 244, "card": "台新Richart卡", "category": "指定旅行社", "merchant": "雄獅旅遊", "scheme": "玩旅刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 245, "card": "台新Richart卡", "category": "指定旅行社", "merchant": "易遊網", "scheme": "玩旅刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 246, "card": "台新Richart卡", "category": "指定旅行社", "merchant": "東南旅遊", "scheme": "玩旅刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 247, "card": "台新Richart卡", "category": "指定旅行社", "merchant": "可樂旅遊", "scheme": "玩旅刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 248, "card": "台新Richart卡", "category": "指定旅行社", "merchant": "長汎假期", "scheme": "玩旅刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 249, "card": "台新Richart卡", "category": "指定旅行社", "merchant": "五福旅遊", "scheme": "玩旅刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 250, "card": "台新Richart卡", "category": "指定旅行社", "merchant": "喜鴻假期", "scheme": "玩旅刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 251, "card": "台新Richart卡", "category": "指定旅行社", "merchant": "易飛旅遊", "scheme": "玩旅刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 252, "card": "台新Richart卡", "category": "指定旅行社", "merchant": "燦星旅遊", "scheme": "玩旅刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 253, "card": "台新Richart卡", "category": "指定旅行社", "merchant": "加利利旅行社", "scheme": "玩旅刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 254, "card": "台新Richart卡", "category": "指定旅行社", "merchant": "鳳凰國際旅行社", "scheme": "玩旅刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 255, "card": "台新Richart卡", "category": "指定旅行社", "merchant": "山富旅遊", "scheme": "玩旅刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 256, "card": "台新Richart卡", "category": "指定旅行社", "merchant": "行健旅遊", "scheme": "玩旅刷", "rate": "3.3%", "rateNum": 3.3}, {"id": 257, "card": "台新Richart卡", "category": "假日不限通路", "merchant": "節假日不限通路", "scheme": "假日刷", "rate": "2%", "rateNum": 2.0}, {"id": 258, "card": "台新Richart卡", "category": "假日保費", "merchant": "保費 (節假日)", "scheme": "假日刷", "rate": "2%", "rateNum": 2.0}, {"id": 259, "card": "台新Richart卡", "category": "假日行動支付", "merchant": "LINE Pay (節假日)", "scheme": "假日刷", "rate": "2%", "rateNum": 2.0}, {"id": 260, "card": "台新Richart卡", "category": "假日行動支付", "merchant": "全盈+Pay (節假日)", "scheme": "假日刷", "rate": "2%", "rateNum": 2.0}, {"id": 261, "card": "國泰CUBE卡", "category": "AI 工具", "merchant": "ChatGPT", "scheme": "玩數位", "rate": "3%", "rateNum": 3.0}, {"id": 262, "card": "國泰CUBE卡", "category": "AI 工具", "merchant": "Canva", "scheme": "玩數位", "rate": "3%", "rateNum": 3.0}, {"id": 263, "card": "國泰CUBE卡", "category": "AI 工具", "merchant": "Claude", "scheme": "玩數位", "rate": "3%", "rateNum": 3.0}, {"id": 264, "card": "國泰CUBE卡", "category": "AI 工具", "merchant": "Cursor", "scheme": "玩數位", "rate": "3%", "rateNum": 3.0}, {"id": 265, "card": "國泰CUBE卡", "category": "AI 工具", "merchant": "Duolingo", "scheme": "玩數位", "rate": "3%", "rateNum": 3.0}, {"id": 266, "card": "國泰CUBE卡", "category": "AI 工具", "merchant": "Gamma", "scheme": "玩數位", "rate": "3%", "rateNum": 3.0}, {"id": 267, "card": "國泰CUBE卡", "category": "AI 工具", "merchant": "Gemini", "scheme": "玩數位", "rate": "3%", "rateNum": 3.0}, {"id": 268, "card": "國泰CUBE卡", "category": "AI 工具", "merchant": "Notion", "scheme": "玩數位", "rate": "3%", "rateNum": 3.0}, {"id": 269, "card": "國泰CUBE卡", "category": "AI 工具", "merchant": "Perplexity", "scheme": "玩數位", "rate": "3%", "rateNum": 3.0}, {"id": 270, "card": "國泰CUBE卡", "category": "AI 工具", "merchant": "Speak", "scheme": "玩數位", "rate": "3%", "rateNum": 3.0}, {"id": 271, "card": "國泰CUBE卡", "category": "數位/串流平台", "merchant": "Apple 媒體服務", "scheme": "玩數位", "rate": "3%", "rateNum": 3.0}, {"id": 272, "card": "國泰CUBE卡", "category": "數位/串流平台", "merchant": "Google Play", "scheme": "玩數位", "rate": "3%", "rateNum": 3.0}, {"id": 273, "card": "國泰CUBE卡", "category": "數位/串流平台", "merchant": "Disney+", "scheme": "玩數位", "rate": "3%", "rateNum": 3.0}, {"id": 274, "card": "國泰CUBE卡", "category": "數位/串流平台", "merchant": "Netflix", "scheme": "玩數位", "rate": "3%", "rateNum": 3.0}, {"id": 275, "card": "國泰CUBE卡", "category": "數位/串流平台", "merchant": "Spotify", "scheme": "玩數位", "rate": "3%", "rateNum": 3.0}, {"id": 276, "card": "國泰CUBE卡", "category": "數位/串流平台", "merchant": "YouTube Premium", "scheme": "玩數位", "rate": "3%", "rateNum": 3.0}, {"id": 277, "card": "國泰CUBE卡", "category": "數位/串流平台", "merchant": "Max", "scheme": "玩數位", "rate": "3%", "rateNum": 3.0}, {"id": 278, "card": "國泰CUBE卡", "category": "網購平台", "merchant": "蝦皮購物", "scheme": "玩數位", "rate": "3%", "rateNum": 3.0}, {"id": 279, "card": "國泰CUBE卡", "category": "網購平台", "merchant": "momo購物網", "scheme": "玩數位", "rate": "3%", "rateNum": 3.0}, {"id": 280, "card": "國泰CUBE卡", "category": "網購平台", "merchant": "PChome 24h購物 (不含儲值及電子票券)", "scheme": "玩數位", "rate": "3%", "rateNum": 3.0}, {"id": 281, "card": "國泰CUBE卡", "category": "網購平台", "merchant": "小樹購 (不含電子票券)", "scheme": "玩數位", "rate": "3%", "rateNum": 3.0}, {"id": 282, "card": "國泰CUBE卡", "category": "網購平台", "merchant": "Coupang 酷澎 (台灣)", "scheme": "玩數位", "rate": "3%", "rateNum": 3.0}, {"id": 283, "card": "國泰CUBE卡", "category": "網購平台", "merchant": "淘寶/天貓", "scheme": "玩數位", "rate": "3%", "rateNum": 3.0}, {"id": 284, "card": "國泰CUBE卡", "category": "國內百貨", "merchant": "遠東SOGO百貨", "scheme": "樂饗購", "rate": "3%", "rateNum": 3.0}, {"id": 285, "card": "國泰CUBE卡", "category": "國內百貨", "merchant": "遠東Garden City", "scheme": "樂饗購", "rate": "3%", "rateNum": 3.0}, {"id": 286, "card": "國泰CUBE卡", "category": "國內百貨", "merchant": "新光三越", "scheme": "樂饗購", "rate": "3%", "rateNum": 3.0}, {"id": 287, "card": "國泰CUBE卡", "category": "國內百貨", "merchant": "遠東百貨", "scheme": "樂饗購", "rate": "3%", "rateNum": 3.0}, {"id": 288, "card": "國泰CUBE卡", "category": "國內百貨", "merchant": "台北101", "scheme": "樂饗購", "rate": "3%", "rateNum": 3.0}, {"id": 289, "card": "國泰CUBE卡", "category": "國內百貨", "merchant": "BELLAVITA", "scheme": "樂饗購", "rate": "3%", "rateNum": 3.0}, {"id": 290, "card": "國泰CUBE卡", "category": "國內百貨", "merchant": "微風廣場", "scheme": "樂饗購", "rate": "3%", "rateNum": 3.0}, {"id": 291, "card": "國泰CUBE卡", "category": "國內百貨", "merchant": "統一時代台北店 (不含DREAM PLAZA)", "scheme": "樂饗購", "rate": "3%", "rateNum": 3.0}, {"id": 292, "card": "國泰CUBE卡", "category": "國內百貨", "merchant": "誠品生活", "scheme": "樂饗購", "rate": "3%", "rateNum": 3.0}, {"id": 293, "card": "國泰CUBE卡", "category": "國內百貨", "merchant": "ATT 4 FUN", "scheme": "樂饗購", "rate": "3%", "rateNum": 3.0}, {"id": 294, "card": "國泰CUBE卡", "category": "國內百貨", "merchant": "京站", "scheme": "樂饗購", "rate": "3%", "rateNum": 3.0}, {"id": 295, "card": "國泰CUBE卡", "category": "國內百貨", "merchant": "美麗華", "scheme": "樂饗購", "rate": "3%", "rateNum": 3.0}, {"id": 296, "card": "國泰CUBE卡", "category": "國內百貨", "merchant": "NOKE忠泰樂生活", "scheme": "樂饗購", "rate": "3%", "rateNum": 3.0}, {"id": 297, "card": "國泰CUBE卡", "category": "國內百貨", "merchant": "大葉高島屋", "scheme": "樂饗購", "rate": "3%", "rateNum": 3.0}, {"id": 298, "card": "國泰CUBE卡", "category": "國內百貨", "merchant": "Mitsui Shopping Park LaLaport (南港、台中)", "scheme": "樂饗購", "rate": "3%", "rateNum": 3.0}, {"id": 299, "card": "國泰CUBE卡", "category": "國內百貨", "merchant": "宏匯廣場", "scheme": "樂饗購", "rate": "3%", "rateNum": 3.0}, {"id": 300, "card": "國泰CUBE卡", "category": "國內百貨", "merchant": "台茂購物中心", "scheme": "樂饗購", "rate": "3%", "rateNum": 3.0}, {"id": 301, "card": "國泰CUBE卡", "category": "國內百貨", "merchant": "大江國際購物中心", "scheme": "樂饗購", "rate": "3%", "rateNum": 3.0}, {"id": 302, "card": "國泰CUBE卡", "category": "國內百貨", "merchant": "Big City遠東巨城購物中心", "scheme": "樂饗購", "rate": "3%", "rateNum": 3.0}, {"id": 303, "card": "國泰CUBE卡", "category": "國內百貨", "merchant": "中友百貨", "scheme": "樂饗購", "rate": "3%", "rateNum": 3.0}, {"id": 304, "card": "國泰CUBE卡", "category": "國內百貨", "merchant": "廣三SOGO", "scheme": "樂饗購", "rate": "3%", "rateNum": 3.0}, {"id": 305, "card": "國泰CUBE卡", "category": "國內百貨", "merchant": "南紡購物中心", "scheme": "樂饗購", "rate": "3%", "rateNum": 3.0}, {"id": 306, "card": "國泰CUBE卡", "category": "國內百貨", "merchant": "耐斯廣場", "scheme": "樂饗購", "rate": "3%", "rateNum": 3.0}, {"id": 307, "card": "國泰CUBE卡", "category": "國內百貨", "merchant": "夢時代", "scheme": "樂饗購", "rate": "3%", "rateNum": 3.0}, {"id": 308, "card": "國泰CUBE卡", "category": "國內百貨", "merchant": "漢神百貨", "scheme": "樂饗購", "rate": "3%", "rateNum": 3.0}, {"id": 309, "card": "國泰CUBE卡", "category": "國內百貨", "merchant": "漢神巨蛋", "scheme": "樂饗購", "rate": "3%", "rateNum": 3.0}, {"id": 310, "card": "國泰CUBE卡", "category": "國內百貨", "merchant": "新月廣場", "scheme": "樂饗購", "rate": "3%", "rateNum": 3.0}, {"id": 311, "card": "國泰CUBE卡", "category": "國內百貨", "merchant": "CITYLINK", "scheme": "樂饗購", "rate": "3%", "rateNum": 3.0}, {"id": 312, "card": "國泰CUBE卡", "category": "國內百貨", "merchant": "秀泰生活", "scheme": "樂饗購", "rate": "3%", "rateNum": 3.0}, {"id": 313, "card": "國泰CUBE卡", "category": "國內百貨", "merchant": "環球購物中心", "scheme": "樂饗購", "rate": "3%", "rateNum": 3.0}, {"id": 314, "card": "國泰CUBE卡", "category": "國內百貨", "merchant": "太平洋百貨", "scheme": "樂饗購", "rate": "3%", "rateNum": 3.0}, {"id": 315, "card": "國泰CUBE卡", "category": "國內百貨", "merchant": "華泰名品城", "scheme": "樂饗購", "rate": "3%", "rateNum": 3.0}, {"id": 316, "card": "國泰CUBE卡", "category": "國內百貨", "merchant": "SKM Park", "scheme": "樂饗購", "rate": "3%", "rateNum": 3.0}, {"id": 317, "card": "國泰CUBE卡", "category": "國內百貨", "merchant": "MITSUI OUTLET PARK (林口、台中港、台南)", "scheme": "樂饗購", "rate": "3%", "rateNum": 3.0}, {"id": 318, "card": "國泰CUBE卡", "category": "外送平台", "merchant": "Uber Eats", "scheme": "樂饗購", "rate": "3%", "rateNum": 3.0}, {"id": 319, "card": "國泰CUBE卡", "category": "外送平台", "merchant": "foodpanda", "scheme": "樂饗購", "rate": "3%", "rateNum": 3.0}, {"id": 320, "card": "國泰CUBE卡", "category": "國內餐飲", "merchant": "國內餐飲 (不含餐券)", "scheme": "樂饗購", "rate": "3%", "rateNum": 3.0}, {"id": 321, "card": "國泰CUBE卡", "category": "國內餐飲", "merchant": "拉亞漢堡 (小額支付)", "scheme": "樂饗購", "rate": "3%", "rateNum": 3.0}, {"id": 322, "card": "國泰CUBE卡", "category": "國內餐飲", "merchant": "% Arabica咖啡 (小額支付)", "scheme": "樂饗購", "rate": "3%", "rateNum": 3.0}, {"id": 323, "card": "國泰CUBE卡", "category": "國內餐飲", "merchant": "黑沃咖啡 (小額支付)", "scheme": "樂饗購", "rate": "3%", "rateNum": 3.0}, {"id": 324, "card": "國泰CUBE卡", "category": "國內餐飲", "merchant": "SUBWAY (小額支付)", "scheme": "樂饗購", "rate": "3%", "rateNum": 3.0}, {"id": 325, "card": "國泰CUBE卡", "category": "國內餐飲", "merchant": "50嵐 (小額支付)", "scheme": "樂饗購", "rate": "3%", "rateNum": 3.0}, {"id": 326, "card": "國泰CUBE卡", "category": "國內餐飲", "merchant": "麻古茶坊 (小額支付)", "scheme": "樂饗購", "rate": "3%", "rateNum": 3.0}, {"id": 327, "card": "國泰CUBE卡", "category": "國內餐飲", "merchant": "六扇門時尚湯鍋 (小額支付)", "scheme": "樂饗購", "rate": "3%", "rateNum": 3.0}, {"id": 328, "card": "國泰CUBE卡", "category": "國內餐飲", "merchant": "八方雲集 (小額支付)", "scheme": "樂饗購", "rate": "3%", "rateNum": 3.0}, {"id": 329, "card": "國泰CUBE卡", "category": "國內餐飲", "merchant": "麥當勞", "scheme": "樂饗購", "rate": "3%", "rateNum": 3.0}, {"id": 330, "card": "國泰CUBE卡", "category": "國內藥妝", "merchant": "康是美", "scheme": "樂饗購", "rate": "3%", "rateNum": 3.0}, {"id": 331, "card": "國泰CUBE卡", "category": "國內藥妝", "merchant": "屈臣氏", "scheme": "樂饗購", "rate": "3%", "rateNum": 3.0}, {"id": 332, "card": "國泰CUBE卡", "category": "指定海外消費", "merchant": "海外實體消費 (含國外餐飲、飯店到店付款等)", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 333, "card": "國泰CUBE卡", "category": "日本指定遊樂園", "merchant": "東京迪士尼樂園", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 334, "card": "國泰CUBE卡", "category": "日本指定遊樂園", "merchant": "東京華納兄弟哈利波特影城", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 335, "card": "國泰CUBE卡", "category": "日本指定遊樂園", "merchant": "大阪環球影城 (USJ)", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 336, "card": "國泰CUBE卡", "category": "指定國內外交通", "merchant": "Apple錢包指定交通卡 (SUICA)", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 337, "card": "國泰CUBE卡", "category": "指定國內外交通", "merchant": "Apple錢包指定交通卡 (PASMO)", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 338, "card": "國泰CUBE卡", "category": "指定國內外交通", "merchant": "Apple錢包指定交通卡 (ICOCA)", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 339, "card": "國泰CUBE卡", "category": "指定國內外交通", "merchant": "Uber", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 340, "card": "國泰CUBE卡", "category": "指定國內外交通", "merchant": "Grab", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 341, "card": "國泰CUBE卡", "category": "指定國內外交通", "merchant": "台灣高鐵", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 342, "card": "國泰CUBE卡", "category": "指定國內外交通", "merchant": "yoxi", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 343, "card": "國泰CUBE卡", "category": "指定國內外交通", "merchant": "台灣大車隊", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 344, "card": "國泰CUBE卡", "category": "指定國內外交通", "merchant": "iRent", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 345, "card": "國泰CUBE卡", "category": "指定國內外交通", "merchant": "和運租車", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 346, "card": "國泰CUBE卡", "category": "指定國內外交通", "merchant": "格上租車", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 347, "card": "國泰CUBE卡", "category": "指定航空公司", "merchant": "中華航空", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 348, "card": "國泰CUBE卡", "category": "指定航空公司", "merchant": "長榮航空", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 349, "card": "國泰CUBE卡", "category": "指定航空公司", "merchant": "星宇航空", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 350, "card": "國泰CUBE卡", "category": "指定航空公司", "merchant": "台灣虎航", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 351, "card": "國泰CUBE卡", "category": "指定航空公司", "merchant": "國泰航空", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 352, "card": "國泰CUBE卡", "category": "指定航空公司", "merchant": "樂桃航空", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 353, "card": "國泰CUBE卡", "category": "指定航空公司", "merchant": "阿聯酋航空", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 354, "card": "國泰CUBE卡", "category": "指定航空公司", "merchant": "酷航", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 355, "card": "國泰CUBE卡", "category": "指定航空公司", "merchant": "捷星航空", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 356, "card": "國泰CUBE卡", "category": "指定航空公司", "merchant": "日本航空", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 357, "card": "國泰CUBE卡", "category": "指定航空公司", "merchant": "ANA全日空", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 358, "card": "國泰CUBE卡", "category": "指定航空公司", "merchant": "亞洲航空", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 359, "card": "國泰CUBE卡", "category": "指定航空公司", "merchant": "聯合航空", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 360, "card": "國泰CUBE卡", "category": "指定航空公司", "merchant": "新加坡航空", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 361, "card": "國泰CUBE卡", "category": "指定航空公司", "merchant": "越捷航空", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 362, "card": "國泰CUBE卡", "category": "指定航空公司", "merchant": "大韓航空", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 363, "card": "國泰CUBE卡", "category": "指定航空公司", "merchant": "達美航空", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 364, "card": "國泰CUBE卡", "category": "指定航空公司", "merchant": "土耳其航空", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 365, "card": "國泰CUBE卡", "category": "指定航空公司", "merchant": "卡達航空", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 366, "card": "國泰CUBE卡", "category": "指定航空公司", "merchant": "法國航空", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 367, "card": "國泰CUBE卡", "category": "指定飯店住宿", "merchant": "國內飯店住宿", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 368, "card": "國泰CUBE卡", "category": "指定飯店住宿", "merchant": "星野集團", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 369, "card": "國泰CUBE卡", "category": "指定飯店住宿", "merchant": "全球迪士尼飯店", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 370, "card": "國泰CUBE卡", "category": "指定飯店住宿", "merchant": "東橫INN", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 371, "card": "國泰CUBE卡", "category": "旅遊/訂房平台", "merchant": "KKday", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 372, "card": "國泰CUBE卡", "category": "旅遊/訂房平台", "merchant": "Klook", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 373, "card": "國泰CUBE卡", "category": "旅遊/訂房平台", "merchant": "Agoda", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 374, "card": "國泰CUBE卡", "category": "旅遊/訂房平台", "merchant": "Airbnb", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 375, "card": "國泰CUBE卡", "category": "旅遊/訂房平台", "merchant": "Booking.com", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 376, "card": "國泰CUBE卡", "category": "旅遊/訂房平台", "merchant": "Trip.com", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 377, "card": "國泰CUBE卡", "category": "旅遊/訂房平台", "merchant": "ezTravel易遊網", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 378, "card": "國泰CUBE卡", "category": "指定旅行社", "merchant": "雄獅旅遊", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 379, "card": "國泰CUBE卡", "category": "指定旅行社", "merchant": "可樂旅遊", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 380, "card": "國泰CUBE卡", "category": "指定旅行社", "merchant": "東南旅遊", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 381, "card": "國泰CUBE卡", "category": "指定旅行社", "merchant": "五福旅遊", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 382, "card": "國泰CUBE卡", "category": "指定旅行社", "merchant": "燦星旅遊", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 383, "card": "國泰CUBE卡", "category": "指定旅行社", "merchant": "山富旅遊", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 384, "card": "國泰CUBE卡", "category": "指定旅行社", "merchant": "長汎假期", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 385, "card": "國泰CUBE卡", "category": "指定旅行社", "merchant": "鳳凰旅行社", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 386, "card": "國泰CUBE卡", "category": "指定旅行社", "merchant": "Ezfly易飛網", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 387, "card": "國泰CUBE卡", "category": "指定旅行社", "merchant": "理想旅遊", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 388, "card": "國泰CUBE卡", "category": "指定旅行社", "merchant": "永利旅行社", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 389, "card": "國泰CUBE卡", "category": "指定旅行社", "merchant": "三賀旅行社", "scheme": "趣旅行", "rate": "3%", "rateNum": 3.0}, {"id": 390, "card": "國泰CUBE卡", "category": "充電站", "merchant": "U-POWER", "scheme": "集精選", "rate": "2%", "rateNum": 2.0}, {"id": 391, "card": "國泰CUBE卡", "category": "充電站", "merchant": "EVOASIS", "scheme": "集精選", "rate": "2%", "rateNum": 2.0}, {"id": 392, "card": "國泰CUBE卡", "category": "充電站", "merchant": "EVALUE", "scheme": "集精選", "rate": "2%", "rateNum": 2.0}, {"id": 393, "card": "國泰CUBE卡", "category": "充電站", "merchant": "TAIL", "scheme": "集精選", "rate": "2%", "rateNum": 2.0}, {"id": 394, "card": "國泰CUBE卡", "category": "充電站", "merchant": "iCharging", "scheme": "集精選", "rate": "2%", "rateNum": 2.0}, {"id": 395, "card": "國泰CUBE卡", "category": "停車費", "merchant": "車麻吉 (不含加油、充電)", "scheme": "集精選", "rate": "2%", "rateNum": 2.0}, {"id": 396, "card": "國泰CUBE卡", "category": "停車費", "merchant": "uTagGo (不含月租停車)", "scheme": "集精選", "rate": "2%", "rateNum": 2.0}, {"id": 397, "card": "國泰CUBE卡", "category": "量販超市", "merchant": "萬家福 (樂家康)", "scheme": "集精選", "rate": "2%", "rateNum": 2.0}, {"id": 398, "card": "國泰CUBE卡", "category": "量販超市", "merchant": "LOPIA台灣", "scheme": "集精選", "rate": "2%", "rateNum": 2.0}, {"id": 399, "card": "國泰CUBE卡", "category": "量販超市", "merchant": "全聯福利中心實體門市 (不含大全聯)", "scheme": "集精選", "rate": "2%", "rateNum": 2.0}, {"id": 400, "card": "國泰CUBE卡", "category": "加油站", "merchant": "台灣中油-直營站", "scheme": "集精選", "rate": "2%", "rateNum": 2.0}, {"id": 401, "card": "國泰CUBE卡", "category": "便利商店", "merchant": "7-ELEVEN (7-11) 實體門市", "scheme": "集精選", "rate": "2%", "rateNum": 2.0}, {"id": 402, "card": "國泰CUBE卡", "category": "便利商店", "merchant": "全家便利商店實體門市", "scheme": "集精選", "rate": "2%", "rateNum": 2.0}, {"id": 403, "card": "國泰CUBE卡", "category": "居家生活", "merchant": "IKEA宜家家居", "scheme": "集精選", "rate": "2%", "rateNum": 2.0}, {"id": 404, "card": "國泰CUBE卡", "category": "加油站", "merchant": "台塑石油加油站", "scheme": "台塑家", "rate": "2%", "rateNum": 2.0}, {"id": 405, "card": "國泰CUBE卡", "category": "加油站", "merchant": "台亞加油站", "scheme": "台塑家", "rate": "2%", "rateNum": 2.0}, {"id": 406, "card": "國泰CUBE卡", "category": "加油站", "merchant": "福懋加油站", "scheme": "台塑家", "rate": "2%", "rateNum": 2.0}, {"id": 407, "card": "國泰CUBE卡", "category": "加油站", "merchant": "統一速邁樂 (限本島) 加油站", "scheme": "台塑家", "rate": "2%", "rateNum": 2.0}, {"id": 408, "card": "國泰CUBE卡", "category": "健康生活", "merchant": "台塑生醫實體門市", "scheme": "台塑家", "rate": "2%", "rateNum": 2.0}, {"id": 409, "card": "國泰CUBE卡", "category": "健康生活", "merchant": "長庚生技實體門市", "scheme": "台塑家", "rate": "2%", "rateNum": 2.0}, {"id": 410, "card": "國泰CUBE卡", "category": "健康生活", "merchant": "台塑蔬菜實體門市", "scheme": "台塑家", "rate": "2%", "rateNum": 2.0}, {"id": 411, "card": "國泰CUBE卡", "category": "健康生活", "merchant": "台塑購物網", "scheme": "台塑家", "rate": "2%", "rateNum": 2.0}, {"id": 412, "card": "國泰CUBE卡", "category": "便利商店", "merchant": "7-ELEVEN (7-11) 實體門市", "scheme": "台塑家", "rate": "2%", "rateNum": 2.0}, {"id": 413, "card": "國泰CUBE卡", "category": "便利商店", "merchant": "全家便利商店實體門市", "scheme": "台塑家", "rate": "2%", "rateNum": 2.0}, {"id": 414, "card": "國泰CUBE卡", "category": "便利商店", "merchant": "萊爾富實體門市", "scheme": "台塑家", "rate": "2%", "rateNum": 2.0}, {"id": 415, "card": "國泰CUBE卡", "category": "口碑名店/餐飲", "merchant": "大腕燒肉", "scheme": "慶生月", "rate": "3.5%~10%", "rateNum": 10.0}, {"id": 416, "card": "國泰CUBE卡", "category": "口碑名店/餐飲", "merchant": "茶六燒肉堂", "scheme": "慶生月", "rate": "3.5%~10%", "rateNum": 10.0}, {"id": 417, "card": "國泰CUBE卡", "category": "口碑名店/餐飲", "merchant": "老井極上燒肉", "scheme": "慶生月", "rate": "3.5%~10%", "rateNum": 10.0}, {"id": 418, "card": "國泰CUBE卡", "category": "口碑名店/餐飲", "merchant": "屋馬燒肉", "scheme": "慶生月", "rate": "3.5%~10%", "rateNum": 10.0}, {"id": 419, "card": "國泰CUBE卡", "category": "口碑名店/餐飲", "merchant": "鼎王麻辣鍋", "scheme": "慶生月", "rate": "3.5%~10%", "rateNum": 10.0}, {"id": 420, "card": "國泰CUBE卡", "category": "口碑名店/餐飲", "merchant": "無老鍋", "scheme": "慶生月", "rate": "3.5%~10%", "rateNum": 10.0}, {"id": 421, "card": "國泰CUBE卡", "category": "口碑名店/餐飲", "merchant": "老四川巴蜀麻辣燙", "scheme": "慶生月", "rate": "3.5%~10%", "rateNum": 10.0}, {"id": 422, "card": "國泰CUBE卡", "category": "口碑名店/餐飲", "merchant": "詹記麻辣火鍋", "scheme": "慶生月", "rate": "3.5%~10%", "rateNum": 10.0}, {"id": 423, "card": "國泰CUBE卡", "category": "口碑名店/餐飲", "merchant": "青沐", "scheme": "慶生月", "rate": "3.5%~10%", "rateNum": 10.0}, {"id": 424, "card": "國泰CUBE卡", "category": "口碑名店/餐飲", "merchant": "所SUO", "scheme": "慶生月", "rate": "3.5%~10%", "rateNum": 10.0}, {"id": 425, "card": "國泰CUBE卡", "category": "口碑名店/餐飲", "merchant": "嵩sung", "scheme": "慶生月", "rate": "3.5%~10%", "rateNum": 10.0}, {"id": 426, "card": "國泰CUBE卡", "category": "口碑名店/餐飲", "merchant": "JAI 宅", "scheme": "慶生月", "rate": "3.5%~10%", "rateNum": 10.0}, {"id": 427, "card": "國泰CUBE卡", "category": "口碑名店/餐飲", "merchant": "新東南海鮮餐廳", "scheme": "慶生月", "rate": "3.5%~10%", "rateNum": 10.0}, {"id": 428, "card": "國泰CUBE卡", "category": "口碑名店/餐飲", "merchant": "龍都酒樓", "scheme": "慶生月", "rate": "3.5%~10%", "rateNum": 10.0}, {"id": 429, "card": "國泰CUBE卡", "category": "口碑名店/餐飲", "merchant": "吉品海鮮餐廳", "scheme": "慶生月", "rate": "3.5%~10%", "rateNum": 10.0}, {"id": 430, "card": "國泰CUBE卡", "category": "口碑名店/餐飲", "merchant": "老新台菜", "scheme": "慶生月", "rate": "3.5%~10%", "rateNum": 10.0}, {"id": 431, "card": "國泰CUBE卡", "category": "口碑名店/餐飲", "merchant": "輕井澤鍋物", "scheme": "慶生月", "rate": "3.5%~10%", "rateNum": 10.0}, {"id": 432, "card": "國泰CUBE卡", "category": "口碑名店/餐飲", "merchant": "湯棧", "scheme": "慶生月", "rate": "3.5%~10%", "rateNum": 10.0}, {"id": 433, "card": "國泰CUBE卡", "category": "口碑名店/餐飲", "merchant": "Hābu小餐館", "scheme": "慶生月", "rate": "3.5%~10%", "rateNum": 10.0}, {"id": 434, "card": "國泰CUBE卡", "category": "口碑名店/餐飲", "merchant": "空盤KOMBOI", "scheme": "慶生月", "rate": "3.5%~10%", "rateNum": 10.0}, {"id": 435, "card": "國泰CUBE卡", "category": "口碑名店/餐飲", "merchant": "野驢小餐館", "scheme": "慶生月", "rate": "3.5%~10%", "rateNum": 10.0}, {"id": 436, "card": "國泰CUBE卡", "category": "口碑名店/餐飲", "merchant": "肉料理福", "scheme": "慶生月", "rate": "3.5%~10%", "rateNum": 10.0}, {"id": 437, "card": "國泰CUBE卡", "category": "口碑名店/餐飲", "merchant": "台灣壽司郎", "scheme": "慶生月", "rate": "3.5%~10%", "rateNum": 10.0}, {"id": 438, "card": "國泰CUBE卡", "category": "口碑名店/餐飲", "merchant": "UNCLE SHAWN 燒肉餐酒館", "scheme": "慶生月", "rate": "3.5%~10%", "rateNum": 10.0}, {"id": 439, "card": "國泰CUBE卡", "category": "口碑名店/餐飲", "merchant": "UNCLE RAY串燒·牛飲·咖喱台中店", "scheme": "慶生月", "rate": "3.5%~10%", "rateNum": 10.0}, {"id": 440, "card": "國泰CUBE卡", "category": "口碑名店/餐飲", "merchant": "蜀叔麻辣鍋台北店", "scheme": "慶生月", "rate": "3.5%~10%", "rateNum": 10.0}, {"id": 441, "card": "國泰CUBE卡", "category": "口碑名店/餐飲", "merchant": "Pastaio", "scheme": "慶生月", "rate": "3.5%~10%", "rateNum": 10.0}, {"id": 442, "card": "國泰CUBE卡", "category": "口碑名店/餐飲", "merchant": "Pastaio noodle cafe", "scheme": "慶生月", "rate": "3.5%~10%", "rateNum": 10.0}, {"id": 443, "card": "國泰CUBE卡", "category": "口碑名店/餐飲", "merchant": "小方舟串燒酒場", "scheme": "慶生月", "rate": "3.5%~10%", "rateNum": 10.0}, {"id": 444, "card": "國泰CUBE卡", "category": "口碑名店/餐飲", "merchant": "毛丼丼飯專門店", "scheme": "慶生月", "rate": "3.5%~10%", "rateNum": 10.0}, {"id": 445, "card": "國泰CUBE卡", "category": "口碑名店/餐飲", "merchant": "毛房蔥柚鍋．冷藏肉專門", "scheme": "慶生月", "rate": "3.5%~10%", "rateNum": 10.0}, {"id": 446, "card": "國泰CUBE卡", "category": "口碑名店/餐飲", "merchant": "毛蔬亞洲蔬食", "scheme": "慶生月", "rate": "3.5%~10%", "rateNum": 10.0}, {"id": 447, "card": "國泰CUBE卡", "category": "甜點/烘焙", "merchant": "法國的秘密甜點 (大安店/官網)", "scheme": "慶生月", "rate": "3.5%~10%", "rateNum": 10.0}, {"id": 448, "card": "國泰CUBE卡", "category": "甜點/烘焙", "merchant": "法朋烘焙甜點坊 (門市/官網)", "scheme": "慶生月", "rate": "3.5%~10%", "rateNum": 10.0}, {"id": 449, "card": "國泰CUBE卡", "category": "甜點/烘焙", "merchant": "Miss V", "scheme": "慶生月", "rate": "3.5%~10%", "rateNum": 10.0}, {"id": 450, "card": "國泰CUBE卡", "category": "旅遊/樂園", "merchant": "東京迪士尼樂園", "scheme": "慶生月", "rate": "3.5%~10%", "rateNum": 10.0}, {"id": 451, "card": "國泰CUBE卡", "category": "旅遊/樂園", "merchant": "大阪環球影城 (USJ)", "scheme": "慶生月", "rate": "3.5%~10%", "rateNum": 10.0}, {"id": 452, "card": "國泰CUBE卡", "category": "遊戲/影音", "merchant": "PlayStation", "scheme": "慶生月", "rate": "3.5%~10%", "rateNum": 10.0}, {"id": 453, "card": "國泰CUBE卡", "category": "遊戲/影音", "merchant": "Nintendo", "scheme": "慶生月", "rate": "3.5%~10%", "rateNum": 10.0}, {"id": 454, "card": "國泰CUBE卡", "category": "遊戲/影音", "merchant": "巴哈姆特動畫瘋", "scheme": "慶生月", "rate": "3.5%~10%", "rateNum": 10.0}, {"id": 455, "card": "國泰CUBE卡", "category": "旅遊/樂園", "merchant": "Klook", "scheme": "慶生月", "rate": "3.5%~10%", "rateNum": 10.0}, {"id": 456, "card": "國泰CUBE卡", "category": "KTV/聚會", "merchant": "錢櫃KTV", "scheme": "慶生月", "rate": "3.5%~10%", "rateNum": 10.0}, {"id": 457, "card": "國泰CUBE卡", "category": "KTV/聚會", "merchant": "好樂迪KTV", "scheme": "慶生月", "rate": "3.5%~10%", "rateNum": 10.0}, {"id": 458, "card": "國泰CUBE卡", "category": "KTV/聚會", "merchant": "星聚點KTV", "scheme": "慶生月", "rate": "3.5%~10%", "rateNum": 10.0}, {"id": 459, "card": "國泰CUBE卡", "category": "KTV/聚會", "merchant": "享溫馨KTV", "scheme": "慶生月", "rate": "3.5%~10%", "rateNum": 10.0}, {"id": 460, "card": "國泰CUBE卡", "category": "KTV/聚會", "merchant": "FunNow", "scheme": "慶生月", "rate": "3.5%~10%", "rateNum": 10.0}, {"id": 461, "card": "國泰CUBE卡", "category": "百貨/外送", "merchant": "新光三越 (不含SKM Park Outlets 高雄草衙)", "scheme": "慶生月", "rate": "3.5%~10%", "rateNum": 10.0}, {"id": 462, "card": "國泰CUBE卡", "category": "百貨/外送", "merchant": "Uber Eats", "scheme": "慶生月", "rate": "3.5%~10%", "rateNum": 10.0}];
+
+const STORAGE_KEYS = {
+  RECORDS: 'card_helper_records_v1',
+  SCHEMES: 'card_helper_schemes_v1',
+  THEME: 'card_helper_theme_v1',
+  ACCENT: 'card_helper_accent_v1',
+  FONT: 'card_helper_font_v1',
+  LAYOUT: 'card_helper_layout_v1'
+};
+
+// App State
+let records = [];
+let schemes = [];
+let selectedCard = 'ALL';
+let selectedScheme = 'ALL';
+let currentLayout = 'card';
+let currentMainTab = 'search';
+let editMode = false;
+let fontScale = 1;
+
+// Init
+function init() {
+  loadData();
+  loadPreferences();
+  renderSchemeChips();
+  updateDatalists();
+  renderResults();
+  renderOverview();
+  switchMainTab('search');
+}
+
+function loadData() {
+  try {
+    const savedRec = localStorage.getItem(STORAGE_KEYS.RECORDS);
+    const savedSch = localStorage.getItem(STORAGE_KEYS.SCHEMES);
+    records = savedRec ? JSON.parse(savedRec) : JSON.parse(JSON.stringify(DEFAULT_RECORDS));
+    schemes = savedSch ? JSON.parse(savedSch) : JSON.parse(JSON.stringify(DEFAULT_SCHEMES));
+  } catch (e) {
+    records = JSON.parse(JSON.stringify(DEFAULT_RECORDS));
+    schemes = JSON.parse(JSON.stringify(DEFAULT_SCHEMES));
+  }
+}
+
+function saveData() {
+  localStorage.setItem(STORAGE_KEYS.RECORDS, JSON.stringify(records));
+  localStorage.setItem(STORAGE_KEYS.SCHEMES, JSON.stringify(schemes));
+  updateDatalists();
+}
+
+function loadPreferences() {
+  const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME) || 'light';
+  setTheme(savedTheme, false);
+  document.getElementById('themeSelect').value = savedTheme;
+
+  const savedAccent = localStorage.getItem(STORAGE_KEYS.ACCENT);
+  if (savedAccent) {
+    setCustomAccent(savedAccent, false);
+    document.getElementById('accentPicker').value = savedAccent;
+  }
+
+  const savedFont = parseFloat(localStorage.getItem(STORAGE_KEYS.FONT) || '1');
+  setFontScale(isNaN(savedFont) ? 1 : savedFont, false);
+
+  const savedLayout = localStorage.getItem(STORAGE_KEYS.LAYOUT) || 'card';
+  setLayout(savedLayout, false);
+}
+
+// ============================================================================
+// Accessibility & Theme Controls
+// ============================================================================
+function setFontScale(scale, persist = true) {
+  fontScale = Math.min(1.65, Math.max(0.8, Math.round(scale * 100) / 100));
+  document.documentElement.style.setProperty('--font-scale', fontScale);
+  document.getElementById('fontScaleLabel').textContent = Math.round(fontScale * 100) + '%';
+  ['0.9', '1', '1.15', '1.3', '1.5'].forEach(p => {
+    const el = document.getElementById('font-preset-' + p);
+    if (el) el.classList.toggle('btn-active', Math.abs(fontScale - parseFloat(p)) < 0.02);
+  });
+  if (persist) localStorage.setItem(STORAGE_KEYS.FONT, String(fontScale));
+}
+
+function adjustFont(delta) {
+  setFontScale(fontScale + delta);
+}
+
+function setTheme(theme, persist = true) {
+  document.documentElement.setAttribute('data-theme', theme);
+  if (persist) {
+    localStorage.setItem(STORAGE_KEYS.THEME, theme);
+    // If no custom accent saved, sync color picker to theme default
+    if (!localStorage.getItem(STORAGE_KEYS.ACCENT)) {
+      syncAccentPickerToComputed();
+    }
+  }
+}
+
+function setCustomAccent(hex, persist = true) {
+  document.documentElement.style.setProperty('--accent', hex);
+  document.documentElement.style.setProperty('--accent-soft', hex + '22');
+  if (persist) localStorage.setItem(STORAGE_KEYS.ACCENT, hex);
+}
+
+function resetAccent() {
+  localStorage.removeItem(STORAGE_KEYS.ACCENT);
+  document.documentElement.style.removeProperty('--accent');
+  document.documentElement.style.removeProperty('--accent-soft');
+  syncAccentPickerToComputed();
+  showToast('已恢復主題預設主色');
+}
+
+function syncAccentPickerToComputed() {
+  setTimeout(() => {
+    const computed = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+    if (computed.startsWith('#') && computed.length === 7) {
+      document.getElementById('accentPicker').value = computed;
+    }
+  }, 50);
+}
+
+// ============================================================================
+// Helpers
+// ============================================================================
+function getSchemeMeta(card, schemeName) {
+  return schemes.find(s => s.card === card && s.scheme === schemeName)
+      || schemes.find(s => s.scheme === schemeName)
+      || { card, scheme: schemeName, color: '#5A8FB8', rateDesc: '', note: '' };
+}
+
+function getCardColor(card) {
+  if (card.includes('台新')) return '#d91c24';
+  if (card.includes('國泰')) return '#009944';
+  return '#6366f1';
+}
+
+function parseRateNum(rateStr) {
+  const nums = String(rateStr).match(/\d+(?:\.\d+)?/g);
+  if (!nums) return 0;
+  return Math.max(...nums.map(Number));
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function highlightText(text, terms) {
+  let safe = escapeHtml(text);
+  if (!terms.length) return safe;
+  terms.forEach(t => {
+    if (!t) return;
+    const escaped = t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    safe = safe.replace(new RegExp(`(${escaped})`, 'gi'), '<span class="mark">$1</span>');
+  });
+  return safe;
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.style.display = 'block';
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2400);
+}
+
+// ============================================================================
+// Filtering & Search
+// ============================================================================
+function handleSearch() {
+  const val = document.getElementById('searchInput').value;
+  document.getElementById('clearBtn').style.display = val ? 'block' : 'none';
+  if (currentMainTab !== 'search') switchMainTab('search');
+  renderResults();
+}
+
+function clearSearch() {
+  document.getElementById('searchInput').value = '';
+  document.getElementById('clearBtn').style.display = 'none';
+  document.getElementById('searchInput').focus();
+  renderResults();
+}
+
+function quickSearch(kw) {
+  document.getElementById('searchInput').value = kw;
+  document.getElementById('clearBtn').style.display = 'block';
+  selectedCard = 'ALL';
+  selectedScheme = 'ALL';
+  updateCardButtons();
+  renderSchemeChips();
+  if (currentMainTab !== 'search') switchMainTab('search');
+  renderResults();
+}
+
+function selectCard(card) {
+  selectedCard = card;
+  selectedScheme = 'ALL';
+  updateCardButtons();
+  renderSchemeChips();
+  renderResults();
+  renderOverview();
+}
+
+function updateCardButtons() {
+  document.getElementById('cardBtn-ALL').className = 'card-pill' + (selectedCard === 'ALL' ? ' active-all' : '');
+  document.getElementById('cardBtn-台新Richart卡').className = 'card-pill' + (selectedCard === '台新Richart卡' ? ' active-taishin' : '');
+  document.getElementById('cardBtn-國泰CUBE卡').className = 'card-pill' + (selectedCard === '國泰CUBE卡' ? ' active-cathay' : '');
+}
+
+function selectScheme(scheme) {
+  selectedScheme = (selectedScheme === scheme) ? 'ALL' : scheme;
+  renderSchemeChips();
+  if (currentMainTab !== 'search') switchMainTab('search');
+  renderResults();
+}
+
+function renderSchemeChips() {
+  const container = document.getElementById('schemeChips');
+  const filteredSchemes = selectedCard === 'ALL'
+    ? schemes
+    : schemes.filter(s => s.card === selectedCard);
+
+  let html = `<button class="scheme-chip ${selectedScheme === 'ALL' ? 'selected' : ''}" style="${selectedScheme === 'ALL' ? 'background:var(--accent);' : ''}" onclick="selectScheme('ALL')">全部方案</button>`;
+  filteredSchemes.forEach(s => {
+    const isSel = selectedScheme === s.scheme;
+    const style = isSel ? `background:${s.color};` : '';
+    html += `<button class="scheme-chip ${isSel ? 'selected' : ''}" style="${style}" onclick="selectScheme('${escapeHtml(s.scheme)}')">
+      <span class="dot" style="background:${isSel ? '#fff' : s.color}"></span>
+      ${escapeHtml(s.scheme)}
+    </button>`;
+  });
+  container.innerHTML = html;
+}
+
+function getFilteredRecords() {
+  const rawQuery = document.getElementById('searchInput').value.trim().toLowerCase();
+  const terms = rawQuery ? rawQuery.split(/\s+/).filter(Boolean) : [];
+
+  let list = records.filter(r => {
+    if (selectedCard !== 'ALL' && r.card !== selectedCard) return false;
+    if (selectedScheme !== 'ALL' && r.scheme !== selectedScheme) return false;
+    if (terms.length) {
+      const hay = `${r.card} ${r.category} ${r.merchant} ${r.scheme} ${r.rate}`.toLowerCase();
+      return terms.every(t => hay.includes(t));
+    }
+    return true;
+  });
+
+  const sortBy = document.getElementById('sortSelect').value;
+  list.sort((a, b) => {
+    if (sortBy === 'rate-desc') return (b.rateNum - a.rateNum) || a.card.localeCompare(b.card, 'zh-Hant');
+    if (sortBy === 'rate-asc') return (a.rateNum - b.rateNum) || a.card.localeCompare(b.card, 'zh-Hant');
+    if (sortBy === 'card') return a.card.localeCompare(b.card, 'zh-Hant') || (b.rateNum - a.rateNum);
+    return a.merchant.localeCompare(b.merchant, 'zh-Hant');
+  });
+
+  return { list, terms, rawQuery };
+}
+
+function renderResults() {
+  const { list, terms, rawQuery } = getFilteredRecords();
+  const container = document.getElementById('resultsContainer');
+  const countEl = document.getElementById('resultCount');
+  const bestBanner = document.getElementById('bestBanner');
+
+  countEl.textContent = `找到 ${list.length} 筆通路（總資料庫 ${records.length} 筆）`;
+
+  // Show Best Recommendation Banner when searching or filtering
+  if ((rawQuery || selectedScheme !== 'ALL') && list.length > 0) {
+    const sortedByRate = [...list].sort((a, b) => b.rateNum - a.rateNum);
+    const maxRate = sortedByRate[0].rateNum;
+    const topMatches = sortedByRate.filter(r => r.rateNum === maxRate);
+    // Group unique card+scheme pairs at top rate
+    const uniqueTop = [];
+    const seen = new Set();
+    topMatches.forEach(r => {
+      const key = r.card + '|' + r.scheme;
+      if (!seen.has(key)) { seen.add(key); uniqueTop.push(r); }
+    });
+
+    const badges = uniqueTop.map(r => {
+      const meta = getSchemeMeta(r.card, r.scheme);
+      return `<span class="tag-scheme" style="background:${meta.color};">${escapeHtml(r.card)}【${escapeHtml(r.scheme)}】${escapeHtml(r.rate)}</span>`;
+    }).join(' ');
+
+    document.getElementById('bestBannerTitle').innerHTML = `🏆 最高回饋建議：${badges}`;
+    const firstMeta = getSchemeMeta(uniqueTop[0].card, uniqueTop[0].scheme);
+    document.getElementById('bestBannerDesc').innerHTML =
+      `${firstMeta.note ? '📌 ' + escapeHtml(firstMeta.note) + '　' : ''}<button class="guide-toggle" onclick="openGuideModal(${uniqueTop[0].id})">👉 查看 APP 切換步驟</button>`;
+    bestBanner.style.display = 'block';
+  } else {
+    bestBanner.style.display = 'none';
+  }
+
+  if (list.length === 0) {
+    container.innerHTML = `<div class="empty-state">
+      <div style="font-size:2rem;margin-bottom:0.5rem;">🔎</div>
+      <div style="font-weight:700;margin-bottom:0.4rem;">找不到符合「${escapeHtml(rawQuery)}」的特定加碼通路</div>
+      <div style="font-size:0.88rem;">若為假日消費，可考慮台新 Richart 卡【假日刷 2%】；或點右上角「資料管理」自行新增此店家！</div>
+    </div>`;
+    return;
+  }
+
+  if (currentLayout === 'card') {
+    let html = '<div class="results-grid">';
+    list.forEach(r => {
+      const meta = getSchemeMeta(r.card, r.scheme);
+      const cardColor = getCardColor(r.card);
+      html += `<article class="item-card" style="border-left-color:${meta.color};">
+        <div class="item-top">
+          <div class="merchant-name">${highlightText(r.merchant, terms)}</div>
+          <span class="rate-badge" style="background:${meta.color};">${escapeHtml(r.rate)}</span>
+        </div>
+        <div class="item-meta">
+          <span class="tag-card" style="background:${cardColor};">${escapeHtml(r.card)}</span>
+          <span class="tag-scheme" style="background:${meta.color};">${escapeHtml(r.scheme)}</span>
+          <span class="tag-cat">${highlightText(r.category, terms)}</span>
+        </div>
+        <div class="item-actions">
+          <button class="guide-toggle" onclick="openGuideModal(${r.id})">📱 切換步驟與方案說明</button>
+          <div class="edit-actions">
+            <button class="btn" style="padding:0.2rem 0.5rem;font-size:0.78rem;" onclick="openEditRecord(${r.id})">編輯</button>
+            <button class="btn" style="padding:0.2rem 0.5rem;font-size:0.78rem;color:#dc2626;" onclick="deleteRecord(${r.id})">刪除</button>
+          </div>
+        </div>
+      </article>`;
+    });
+    html += '</div>';
+    container.innerHTML = html;
+  } else {
+    let html = `<div class="table-wrap"><table>
+      <thead>
+        <tr>
+          <th>卡片</th>
+          <th>方案</th>
+          <th>回饋 %</th>
+          <th>類別</th>
+          <th>商家 / 通路</th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody>`;
+    list.forEach(r => {
+      const meta = getSchemeMeta(r.card, r.scheme);
+      const cardColor = getCardColor(r.card);
+      html += `<tr>
+        <td><span class="tag-card" style="background:${cardColor};">${escapeHtml(r.card)}</span></td>
+        <td><span class="tag-scheme" style="background:${meta.color};">${escapeHtml(r.scheme)}</span></td>
+        <td style="font-weight:800;color:${meta.color};white-space:nowrap;">${escapeHtml(r.rate)}</td>
+        <td>${highlightText(r.category, terms)}</td>
+        <td style="font-weight:700;">${highlightText(r.merchant, terms)}</td>
+        <td style="white-space:nowrap;">
+          <button class="btn" style="padding:0.2rem 0.5rem;font-size:0.78rem;" onclick="openGuideModal(${r.id})">步驟</button>
+          <span class="edit-actions" style="display:${editMode ? 'inline-flex' : 'none'};margin-left:0.25rem;">
+            <button class="btn" style="padding:0.2rem 0.45rem;font-size:0.78rem;" onclick="openEditRecord(${r.id})">改</button>
+            <button class="btn" style="padding:0.2rem 0.45rem;font-size:0.78rem;color:#dc2626;" onclick="deleteRecord(${r.id})">刪</button>
+          </span>
+        </td>
+      </tr>`;
+    });
+    html += '</tbody></table></div>';
+    container.innerHTML = html;
+  }
+}
+
+function setLayout(layout, persist = true) {
+  currentLayout = layout;
+  document.getElementById('layoutCardBtn').classList.toggle('btn-active', layout === 'card');
+  document.getElementById('layoutTableBtn').classList.toggle('btn-active', layout === 'table');
+  if (persist) localStorage.setItem(STORAGE_KEYS.LAYOUT, layout);
+  renderResults();
+}
+
+function switchMainTab(tab) {
+  currentMainTab = tab;
+  document.getElementById('mainSearchView').style.display = tab === 'search' ? 'block' : 'none';
+  document.getElementById('mainOverviewView').style.display = tab === 'overview' ? 'block' : 'none';
+  document.getElementById('schemeFilterRow').style.display = tab === 'search' ? 'flex' : 'none';
+  document.getElementById('viewTab-search').classList.toggle('btn-active', tab === 'search');
+  document.getElementById('viewTab-overview').classList.toggle('btn-active', tab === 'overview');
+  if (tab === 'overview') renderOverview();
+}
+
+function renderOverview() {
+  const grid = document.getElementById('overviewGrid');
+  const filtered = selectedCard === 'ALL' ? schemes : schemes.filter(s => s.card === selectedCard);
+  grid.innerHTML = filtered.map(s => {
+    const cnt = records.filter(r => r.card === s.card && r.scheme === s.scheme).length;
+    const cardColor = getCardColor(s.card);
+    return `<div class="overview-card" style="border-top-color:${s.color}; cursor:pointer;" onclick="jumpToScheme('${escapeHtml(s.card)}','${escapeHtml(s.scheme)}')">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;margin-bottom:0.45rem;">
+        <div>
+          <span class="tag-card" style="background:${cardColor};font-size:0.78rem;">${escapeHtml(s.card)}</span>
+          <span class="tag-scheme" style="background:${s.color};font-size:0.88rem;margin-left:0.25rem;">${escapeHtml(s.scheme)}</span>
+        </div>
+        <span style="font-weight:800;color:${s.color};font-size:0.92rem;">${escapeHtml(s.rateDesc)}</span>
+      </div>
+      <div style="font-size:0.85rem;color:var(--text-muted);margin-bottom:0.45rem;">${escapeHtml(s.note || '無備註')}</div>
+      <div style="font-size:0.82rem;font-weight:700;color:var(--accent);">收錄 ${cnt} 筆通路 ➔ 點此查看</div>
+    </div>`;
+  }).join('');
+}
+
+function jumpToScheme(card, scheme) {
+  selectedCard = card;
+  selectedScheme = scheme;
+  updateCardButtons();
+  renderSchemeChips();
+  switchMainTab('search');
+  renderResults();
+}
+
+// ============================================================================
+// APP Switching Steps Guide Modal
+// ============================================================================
+function openGuideModal(recordId) {
+  const r = records.find(x => x.id === recordId);
+  if (!r) return;
+  const meta = getSchemeMeta(r.card, r.scheme);
+  const isTaishin = r.card.includes('台新');
+  const isCathay = r.card.includes('國泰');
+
+  let stepsHtml = '';
+  if (isTaishin) {
+    stepsHtml = `<div class="steps-box" style="border-left-color:${meta.color};">
+      <strong>📱 台新 Richart Life APP 切換步驟：</strong>
+      <ol>
+        <li>消費當日 <strong>23:59 前</strong>打開 <strong>Richart Life APP</strong>。</li>
+        <li>點選底部「<strong>信用卡</strong>」➔ 點擊「<strong>轉換權益</strong>」。</li>
+        <li>選擇目標方案：<strong style="color:${meta.color};">【${escapeHtml(r.scheme)}】</strong>。</li>
+        <li>確認後點擊「<strong>轉換此方案</strong>」➔「<strong>確定轉換</strong>」，當日消費即適用此方案。</li>
+      </ol>
+    </div>`;
+  } else if (isCathay) {
+    stepsHtml = `<div class="steps-box" style="border-left-color:${meta.color};">
+      <strong>📱 國泰世華 CUBE APP 切換步驟：</strong>
+      <ol>
+        <li>消費當日 <strong>23:59 前</strong>打開 <strong>國泰世華 CUBE APP</strong>。</li>
+        <li>進入首頁「<strong>CUBE 卡權益</strong>」➔ 點擊「<strong>變更方案</strong>」。</li>
+        <li>選擇目標方案：<strong style="color:${meta.color};">【${escapeHtml(r.scheme)}】</strong>（每日可免費切換 1 次）。</li>
+        <li>點擊「<strong>確認變更</strong>」完成切換；若為「慶生月」需於生日當月方會顯示。</li>
+      </ol>
+    </div>`;
+  } else {
+    stepsHtml = `<div class="steps-box">
+      <strong>📱 切換提醒：</strong>
+      <ol><li>請於消費當日 23:59 前至發卡銀行 APP 切換至【${escapeHtml(r.scheme)}】方案。</li></ol>
+    </div>`;
+  }
+
+  document.getElementById('guideModalTitle').textContent = `💳 ${r.merchant}`;
+  document.getElementById('guideModalBody').innerHTML = `
+    <div style="display:flex;flex-wrap:wrap;gap:0.45rem;align-items:center;margin-bottom:0.6rem;">
+      <span class="tag-card" style="background:${getCardColor(r.card)};">${escapeHtml(r.card)}</span>
+      <span class="tag-scheme" style="background:${meta.color};">方案：${escapeHtml(r.scheme)}</span>
+      <span class="rate-badge" style="background:${meta.color};">回饋 ${escapeHtml(r.rate)}</span>
+      <span class="tag-cat">類別：${escapeHtml(r.category)}</span>
+    </div>
+    ${meta.note ? `<div class="note-box"><strong>📋 方案活動期間與備註：</strong><br>${escapeHtml(meta.note)}</div>` : ''}
+    ${stepsHtml}
+  `;
+  document.getElementById('guideModal').classList.add('open');
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+function closeModalOnBackdrop(e, id) {
+  if (e.target.id === id) closeModal(id);
+}
+
+// ============================================================================
+// Data Management: Add / Edit / Delete / Scheme Colors / Import / Export
+// ============================================================================
+function toggleEditMode() {
+  editMode = !editMode;
+  document.body.classList.toggle('edit-mode', editMode);
+  const btn = document.getElementById('toggleEditModeBtn');
+  btn.textContent = editMode ? '✏️ 編輯模式：開' : '✏️ 編輯模式：關';
+  btn.classList.toggle('btn-active', editMode);
+  renderResults();
+}
+
+function openManageModal(tab = 'add') {
+  document.getElementById('totalCountBadge').textContent = records.length;
+  renderSchemeMetaList();
+  switchManageTab(tab);
+  document.getElementById('manageModal').classList.add('open');
+}
+
+function switchManageTab(tab) {
+  ['add', 'scheme', 'io'].forEach(t => {
+    document.getElementById('manageTab-' + t).style.display = t === tab ? 'block' : 'none';
+    document.getElementById('mTab-' + t).classList.toggle('btn-active', t === tab);
+  });
+}
+
+function updateDatalists() {
+  const uniqueCards = [...new Set(records.map(r => r.card).concat(schemes.map(s => s.card)))];
+  const uniqueSchemes = [...new Set(records.map(r => r.scheme).concat(schemes.map(s => s.scheme)))];
+  document.getElementById('cardList').innerHTML = uniqueCards.map(c => `<option value="${escapeHtml(c)}">`).join('');
+  document.getElementById('schemeList').innerHTML = uniqueSchemes.map(s => `<option value="${escapeHtml(s)}">`).join('');
+}
+
+function resetRecordForm() {
+  document.getElementById('recordForm').reset();
+  document.getElementById('editRecordId').value = '';
+  document.getElementById('saveRecordBtn').textContent = '💾 儲存此筆資料';
+}
+
+function openEditRecord(id) {
+  const r = records.find(x => x.id === id);
+  if (!r) return;
+  document.getElementById('editRecordId').value = r.id;
+  document.getElementById('fCard').value = r.card;
+  document.getElementById('fScheme').value = r.scheme;
+  document.getElementById('fCategory').value = r.category;
+  document.getElementById('fRate').value = r.rate;
+  document.getElementById('fMerchant').value = r.merchant;
+  document.getElementById('saveRecordBtn').textContent = '💾 更新此筆資料';
+  openManageModal('add');
+}
+
+function saveRecord(e) {
+  e.preventDefault();
+  const editId = document.getElementById('editRecordId').value;
+  const card = document.getElementById('fCard').value.trim();
+  const scheme = document.getElementById('fScheme').value.trim();
+  const category = document.getElementById('fCategory').value.trim();
+  const rate = document.getElementById('fRate').value.trim();
+  const merchant = document.getElementById('fMerchant').value.trim();
+  const rateNum = parseRateNum(rate);
+
+  if (editId) {
+    const idx = records.findIndex(r => r.id === Number(editId));
+    if (idx > -1) {
+      records[idx] = { id: Number(editId), card, category, merchant, scheme, rate, rateNum };
+      showToast('已更新通路資料！');
+    }
+  } else {
+    const newId = records.length ? Math.max(...records.map(r => r.id)) + 1 : 1;
+    records.unshift({ id: newId, card, category, merchant, scheme, rate, rateNum });
+    // Ensure scheme exists in schemes metadata
+    if (!schemes.some(s => s.card === card && s.scheme === scheme)) {
+      schemes.push({ card, scheme, rateDesc: rate, color: '#5A8FB8', note: '使用者自訂方案' });
+    }
+    showToast('已新增通路資料！');
+  }
+
+  saveData();
+  resetRecordForm();
+  renderSchemeChips();
+  renderResults();
+  renderOverview();
+  closeModal('manageModal');
+}
+
+function deleteRecord(id) {
+  const r = records.find(x => x.id === id);
+  if (!r) return;
+  if (!confirm(`確定要刪除「${r.merchant}（${r.card} - ${r.scheme}）」嗎？`)) return;
+  records = records.filter(x => x.id !== id);
+  saveData();
+  renderResults();
+  renderOverview();
+  showToast('已刪除該筆資料');
+}
+
+function renderSchemeMetaList() {
+  const el = document.getElementById('schemeMetaList');
+  el.innerHTML = schemes.map((s, idx) => `
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;padding:0.45rem 0.65rem;background:var(--surface-2);border-radius:8px;border:1px solid var(--border);">
+      <div style="display:flex;align-items:center;gap:0.45rem;min-width:0;">
+        <span style="width:1rem;height:1rem;border-radius:50%;background:${s.color};flex-shrink:0;"></span>
+        <strong style="font-size:0.86rem;">${escapeHtml(s.card)} - ${escapeHtml(s.scheme)}</strong>
+        <span style="font-size:0.8rem;color:var(--text-muted);">${escapeHtml(s.rateDesc)}</span>
+      </div>
+      <button class="btn" style="padding:0.2rem 0.5rem;font-size:0.78rem;" onclick="fillSchemeForm(${idx})">編輯</button>
+    </div>
+  `).join('');
+}
+
+function fillSchemeForm(idx) {
+  const s = schemes[idx];
+  document.getElementById('sCard').value = s.card;
+  document.getElementById('sName').value = s.scheme;
+  document.getElementById('sRateDesc').value = s.rateDesc || '';
+  document.getElementById('sColor').value = s.color || '#5A8FB8';
+  document.getElementById('sNote').value = s.note || '';
+}
+
+function saveSchemeMeta(e) {
+  e.preventDefault();
+  const card = document.getElementById('sCard').value.trim();
+  const scheme = document.getElementById('sName').value.trim();
+  const rateDesc = document.getElementById('sRateDesc').value.trim();
+  const color = document.getElementById('sColor').value;
+  const note = document.getElementById('sNote').value.trim();
+
+  const idx = schemes.findIndex(s => s.card === card && s.scheme === scheme);
+  if (idx > -1) {
+    schemes[idx] = { card, scheme, rateDesc, color, note };
+    showToast(`已更新【${scheme}】方案色票與備註`);
+  } else {
+    schemes.push({ card, scheme, rateDesc, color, note });
+    showToast(`已新增【${scheme}】方案`);
+  }
+  saveData();
+  renderSchemeChips();
+  renderSchemeMetaList();
+  renderResults();
+  renderOverview();
+}
+
+function exportJSON() {
+  const payload = { exportedAt: new Date().toISOString(), schemes, records };
+  downloadFile(JSON.stringify(payload, null, 2), '信用卡回饋查詢資料備份.json', 'application/json');
+  showToast('已匯出 JSON 備份檔');
+}
+
+function exportCSV() {
+  const header = ['卡片', '類別', '商家', '方案', '回饋 %'];
+  const lines = [header.join(',')];
+  records.forEach(r => {
+    const row = [r.card, r.category, r.merchant, r.scheme, r.rate].map(v => `"${String(v).replace(/"/g, '""')}"`);
+    lines.push(row.join(','));
+  });
+  downloadFile('\uFEFF' + lines.join('\r\n'), '信用卡回饋查詢資料.csv', 'text/csv;charset=utf-8;');
+  showToast('已匯出 CSV 檔案（可用 Excel 開啟）');
+}
+
+function downloadFile(content, filename, mime) {
+  const blob = new Blob([content], { type: mime });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+function handleImportFile(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const text = reader.result;
+      if (file.name.toLowerCase().endsWith('.json')) {
+        const parsed = JSON.parse(text);
+        if (Array.isArray(parsed.records)) {
+          records = parsed.records;
+          if (Array.isArray(parsed.schemes)) schemes = parsed.schemes;
+          saveData();
+          renderSchemeChips();
+          renderResults();
+          renderOverview();
+          document.getElementById('totalCountBadge').textContent = records.length;
+          showToast(`成功匯入 ${records.length} 筆 JSON 資料！`);
+        } else {
+          alert('JSON 格式不符，請確認為本工具匯出的備份檔。');
+        }
+      } else {
+        // Parse CSV (卡片,類別,商家,方案,回饋%)
+        const rows = parseCSVLines(text);
+        const imported = [];
+        rows.forEach((cols, i) => {
+          if (cols.length < 5) return;
+          if (i === 0 && (cols[0].includes('卡') || cols[2].includes('商'))) return; // skip header
+          const [card, category, merchant, scheme, rate] = cols.map(c => c.trim());
+          if (!merchant) return;
+          imported.push({
+            id: imported.length + 1,
+            card, category, merchant, scheme, rate,
+            rateNum: parseRateNum(rate)
+          });
+        });
+        if (imported.length === 0) {
+          alert('CSV 檔案未偵測到有效資料列，請確認前 5 欄為：卡片,類別,商家,方案,回饋%');
+          return;
+        }
+        if (confirm(`偵測到 ${imported.length} 筆資料。\n按「確定」取代現有資料，按「取消」取消匯入。`)) {
+          records = imported;
+          saveData();
+          renderSchemeChips();
+          renderResults();
+          renderOverview();
+          document.getElementById('totalCountBadge').textContent = records.length;
+          showToast(`成功匯入 ${records.length} 筆 CSV 資料！`);
+        }
+      }
+    } catch (err) {
+      alert('匯入失敗：' + err.message);
+    }
+    e.target.value = '';
+  };
+  reader.readAsText(file, 'UTF-8');
+}
+
+function parseCSVLines(text) {
+  const rows = [];
+  let row = [], cur = '', inQuotes = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (inQuotes) {
+      if (ch === '"' && text[i + 1] === '"') { cur += '"'; i++; }
+      else if (ch === '"') inQuotes = false;
+      else cur += ch;
+    } else {
+      if (ch === '"') inQuotes = true;
+      else if (ch === ',') { row.push(cur); cur = ''; }
+      else if (ch === '\n' || ch === '\r') {
+        if (ch === '\r' && text[i + 1] === '\n') i++;
+        row.push(cur);
+        if (row.some(x => x.trim() !== '')) rows.push(row);
+        row = []; cur = '';
+      } else cur += ch;
+    }
+  }
+  if (cur !== '' || row.length > 0) {
+    row.push(cur);
+    if (row.some(x => x.trim() !== '')) rows.push(row);
+  }
+  return rows;
+}
+
+function resetToDefaultData() {
+  if (!confirm('確定要還原成最初匯入的試算表資料（462 筆）嗎？您手動新增的資料將會被覆蓋。')) return;
+  records = JSON.parse(JSON.stringify(DEFAULT_RECORDS));
+  schemes = JSON.parse(JSON.stringify(DEFAULT_SCHEMES));
+  saveData();
+  renderSchemeChips();
+  renderResults();
+  renderOverview();
+  document.getElementById('totalCountBadge').textContent = records.length;
+  showToast('已還原為原始試算表資料');
+}
+
+// Start App
+init();
+</script>
+</body>
+</html>
